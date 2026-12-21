@@ -1,18 +1,18 @@
-# Versionsübersicht – Die Verlorenen Lande
+# Versionsübersicht – Aetherwind: Verlorene Lande
 
 Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 
 ## Neueste gespeicherte Version
 
-1. **21.12.2026** – **Spielversion 0.45 (Datei eingegangen)**  
-   Originaldatei: [verlorene-lande-0_45-gnolle.html](verlorene-lande-0_45-gnolle.html). Hinweis: Der interne HTML-Titel dieser Datei nennt noch „Prototyp 0.37“. Sie wurde deshalb unverändert als eingegangene Datei archiviert und nicht als neue Website-Startversion aktiviert.
+1. **21.12.2026** – **Project Aetherwind Beta 1 (Gnoll-Update)**  
+   Datei: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html). Enthält die neuen Gnoll-Lager, umherziehende Gnoll-Patrouillen und das große Gnoll-Hauptlager mit Miniboss.
 
 ## Website-Startdatei
 
-- [index.html](index.html) – Einstiegspunkt von GitHub Pages. Diese Datei bleibt die aktive Website-Version.
+- [index.html](index.html) – Einstiegspunkt von GitHub Pages. Diese Datei wird auf denselben Spielstand wie Beta 1 aktualisiert, damit die Projektseite weiterhin direkt startet.
 
 ## Regel für zukünftige Sicherungen
 
-Bei jeder tatsächlich neuen Spielversion wird eine eigenständige HTML-Datei mit fortlaufender Versionsnummer gespeichert, zum Beispiel `version-0.46.html`, `version-0.47.html` usw. Ältere Versionsdateien bleiben erhalten und werden niemals überschrieben.
+Bei jeder neuen Spielversion wird eine eigenständige HTML-Datei mit fortlaufender Versions- oder Beta-Bezeichnung gespeichert. Ältere Versionen bleiben erhalten, sofern sie nicht ausdrücklich durch den Nutzer zum Entfernen bestimmt werden.
 
-Anschließend wird diese Übersicht aktualisiert: Die neueste Version kommt an Position 1 und erhält eine kurze Beschreibung der Änderungen. Die Startdatei `index.html` wird nur dann auf den Stand der neuesten Version gebracht, wenn sie als Website-Version aktiviert werden soll.
+Die Übersicht wird bei jeder neuen Version aktualisiert. Die Startdatei `index.html` bleibt der Einstiegspunkt für GitHub Pages.
