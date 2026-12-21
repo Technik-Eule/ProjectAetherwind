@@ -25,6 +25,11 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 Die gespeicherte Beta-Datei: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
 
+
+### Hinweis zur Startdatei
+
+Die Datei `index.html` enthält immer den vollständigen Inhalt der neuesten veröffentlichten Spielversion. Bei jeder neuen Version wird `index.html` entsprechend aktualisiert, damit der normale GitHub-Pages-Link stets die aktuelle Version startet. Die nummerierten Versionsdateien bleiben zusätzlich erhalten.
+
 ## 📚 Versionsübersicht
 
 Die bisherigen Versionen und Änderungen werden in [VERSIONEN.md](VERSIONEN.md) dokumentiert.
@@ -61,6 +66,11 @@ When GitHub Pages is enabled, the active website version can be played directly 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
 Saved beta file: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
+
+
+### Note about the start file
+
+The `index.html` file always contains the complete contents of the latest published game version. Whenever a new version is released, `index.html` is updated accordingly so the regular GitHub Pages link always launches the latest version. Numbered version files are preserved separately.
 
 ## 📚 Version History
 
