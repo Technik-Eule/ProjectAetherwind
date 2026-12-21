@@ -12,18 +12,18 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 
 - 🌲 Eine frei erkundbare Fantasy-Spielwelt
 - 👹 Verschiedene Gegner und Kreaturen
-- 🐺 Gnoll-Lager mit mehreren Gnolls
-- 🏕️ Ein größeres Gnoll-Hauptlager mit einem Miniboss
+- 🐺 Mehrere Gnoll-Lager mit jeweils mehreren Gnolls
+- 🏕️ Ein großes Gnoll-Hauptlager mit einem Miniboss
 - 🐾 Umherziehende Gnoll-Patrouillen
 - 🗺️ Neue Gebiete, Orte und Abenteuerinhalte – fortlaufend in Entwicklung
 
-Weitere Spielmechaniken und Inhalte werden nach und nach ergänzt.
-
 ## 🎮 Spielen
 
-Die aktuelle Spielversion ist – sofern GitHub Pages aktiviert ist – direkt über die Projektseite erreichbar:
+Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt über die Projektseite erreichbar:
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
+
+Die gespeicherte Beta-Datei: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
 
 ## 📚 Versionsübersicht
 
@@ -49,18 +49,18 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 
 - 🌲 An explorable fantasy world
 - 👹 Different enemies and creatures
-- 🐺 Gnoll camps containing several Gnolls
+- 🐺 Several Gnoll camps, each containing multiple Gnolls
 - 🏕️ A large main Gnoll camp featuring a miniboss
 - 🐾 Roaming Gnoll patrols
 - 🗺️ New regions, locations, and adventure content – continuously in development
 
-More gameplay systems and content will be added over time.
-
 ## 🎮 Play
 
-When GitHub Pages is enabled, the latest version can be played directly on the project website:
+When GitHub Pages is enabled, the active website version can be played directly on the project website:
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
+
+Saved beta file: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
 
 ## 📚 Version History
 
