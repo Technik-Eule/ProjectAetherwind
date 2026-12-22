@@ -83,3 +83,9 @@ Aetherwind is actively being developed. The goal is to create a rich open-world 
 ---
 
 *Project: Aetherwind – Verlorene Lande / The Lost Lands*
+
+## Fehler melden / Report a Bug
+
+**Deutsch:** Wenn du einen Fehler, einen Absturz oder ein anderes Problem im Spiel entdeckst, kontaktiere bitte den Entwickler über GitHub. Beschreibe möglichst genau, was passiert ist und wie sich der Fehler reproduzieren lässt. Screenshots oder kurze Videos helfen ebenfalls bei der Untersuchung.
+
+**English:** If you discover a bug, a crash, or another problem in the game, please contact the developer through GitHub. Describe what happened and, if possible, the steps needed to reproduce the issue. Screenshots or short videos are also helpful.
