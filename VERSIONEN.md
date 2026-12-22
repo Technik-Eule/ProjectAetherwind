@@ -4,12 +4,15 @@ Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 
 ## Neueste gespeicherte Version
 
-1. **21.12.2026** – **Project Aetherwind Beta 1 (Gnoll-Update)**  
+1. **22.12.2026** – **Project Aetherwind Beta 2**  
+   Datei: [ProjectAetherwindBeta2.html](ProjectAetherwindBeta2.html). Übernommene und umbenannte Spielversion aus `verlorene-lande-0_45-gnolle 4.html`.
+
+2. **21.12.2026** – **Project Aetherwind Beta 1 (Gnoll-Update)**  
    Datei: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html). Enthält die neuen Gnoll-Lager, umherziehende Gnoll-Patrouillen und das große Gnoll-Hauptlager mit Miniboss.
 
 ## Website-Startdatei
 
-- [index.html](index.html) – Einstiegspunkt von GitHub Pages. Diese Datei wird auf denselben Spielstand wie Beta 1 aktualisiert, damit die Projektseite weiterhin direkt startet.
+- [index.html](index.html) – Einstiegspunkt von GitHub Pages. Diese Datei wird auf denselben Spielstand wie die neueste Beta-Version aktualisiert, damit die Projektseite weiterhin direkt startet.
 
 ## Regel für zukünftige Sicherungen
 
