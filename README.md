@@ -23,7 +23,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die gespeicherte Beta-Datei: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
+Die gespeicherte Beta-Datei: [ProjectAetherwindBeta2.html](ProjectAetherwindBeta2.html).
 
 
 ### Hinweis zur Startdatei
@@ -65,7 +65,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Saved beta file: [ProjectAetherwindBeta1.html](ProjectAetherwindBeta1.html).
+Saved beta file: [ProjectAetherwindBeta2.html](ProjectAetherwindBeta2.html).
 
 
 ### Note about the start file
