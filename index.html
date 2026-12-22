@@ -1808,7 +1808,7 @@ function stepTo(f,tx,tz,spd,dt,face){const g=f.g.position,dx=tx-g.x,dz=tz-g.z,d=
 function gnollUpdate(dt){if(!gameStarted)return;updateArrows(dt);const p=hero.root.position;
  if(HALL){const inside=inHall(p);HALL.shell.visible=!inside;HALL.inner.visible=Math.hypot(p.x-HALL.x,p.z-HALL.z)<46;}
  wallPush(p,.5);
- for(const f of gnolls){if(!f.alive)continue;const g=f.g.position,dx=p.x-g.x,dz=p.z-g.z,d=Math.hypot(dx,dz);if(d>150)continue;
+ for(const f of gnolls){if(!f.alive)continue;const g=f.g.position,dx=p.x-g.x,dz=p.z-g.z,d=Math.hypot(dx,dz);f.g.visible=d<85;if(d>100)continue;
   const m=f.m,spd=f.speed*(f.slow>0?.35:1);f.slow-=dt;f.cd-=dt;f.meleeCd-=dt;f.retreatT-=dt;
   const hurtNow=f.hp<f.lastHp;f.lastHp=f.hp;
   if(!f.aggro){if(hurtNow||(f.sight>0&&d<f.sight)||(f.chief&&(inHall(p)||d<16)))f.aggro=true;if(f.group&&f.group.alarm&&!f.chief)f.aggro=true;}
