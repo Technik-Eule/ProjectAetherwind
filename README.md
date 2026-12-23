@@ -25,7 +25,6 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 Die gespeicherte Beta-Datei: [ProjectAetherwindBeta2.html](ProjectAetherwindBeta2.html).
 
-
 ### Hinweis zur Startdatei
 
 Die Datei `index.html` enthält immer den vollständigen Inhalt der neuesten veröffentlichten Spielversion. Bei jeder neuen Version wird `index.html` entsprechend aktualisiert, damit der normale GitHub-Pages-Link stets die aktuelle Version startet. Die nummerierten Versionsdateien bleiben zusätzlich erhalten.
@@ -67,7 +66,6 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 Saved beta file: [ProjectAetherwindBeta2.html](ProjectAetherwindBeta2.html).
 
-
 ### Note about the start file
 
 The `index.html` file always contains the complete contents of the latest published game version. Whenever a new version is released, `index.html` is updated accordingly so the regular GitHub Pages link always launches the latest version. Numbered version files are preserved separately.
@@ -86,6 +84,10 @@ Aetherwind is actively being developed. The goal is to create a rich open-world 
 
 ## Fehler melden / Report a Bug
 
-**Deutsch:** Wenn du einen Fehler, einen Absturz oder ein anderes Problem im Spiel entdeckst, kontaktiere bitte den Entwickler über GitHub. Beschreibe möglichst genau, was passiert ist und wie sich der Fehler reproduzieren lässt. Screenshots oder kurze Videos helfen ebenfalls bei der Untersuchung.
+**Deutsch:** Wenn du einen Fehler, einen Absturz oder ein anderes Problem im Spiel entdeckst, kontaktiere bitte den Entwickler über Instagram. Beschreibe möglichst genau, was passiert ist und wie sich der Fehler reproduzieren lässt. Screenshots oder kurze Videos helfen ebenfalls bei der Untersuchung.
 
-**English:** If you discover a bug, a crash, or another problem in the game, please contact the developer through GitHub. Describe what happened and, if possible, the steps needed to reproduce the issue. Screenshots or short videos are also helpful.
+**Instagram:** [@projectaetherwind](https://www.instagram.com/projectaetherwind/)
+
+**English:** If you discover a bug, a crash, or another problem in the game, please contact the developer on Instagram. Describe what happened and, if possible, the steps needed to reproduce the issue. Screenshots or short videos are also helpful.
+
+**Instagram:** [@projectaetherwind](https://www.instagram.com/projectaetherwind/)
