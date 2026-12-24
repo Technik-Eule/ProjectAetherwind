@@ -26,9 +26,10 @@
  <div id="stats" class="glass"><div class="line"><b>LEBEN</b><span><span id="hptext">100</span> / 100</span></div><div class="bar"><div id="hp" class="fill"></div></div><div class="line"><b>✧ Kristalle</b><span id="crystals">0 / 4</span></div></div>
  <div id="quest" class="glass"><strong>AKTUELLES ZIEL</strong><b>Der alte Hain</b><div id="questline">Finde die vier verstreuten Magiekristalle.</div></div>
  <div id="toast"></div>
+ <div id="hint" class="glass">Linker Stick: bewegen · Rechts wischen: umsehen · ✦/F: Zauber · E: interagieren</div>
 </div>
 <div id="controls"><div id="stick"><div id="knob"></div></div><button id="interact" aria-label="Interagieren">E</button><button id="attack" aria-label="Zauber wirken">✦</button><button id="jump" aria-label="Springen und gleiten">SPRUNG</button><button id="sprint" aria-label="Sprinten">SPRINT</button></div><div id="staminaPanel"><div id="staminaLabel"><span>AUSDAUER</span><span id="staminaState">BEREIT</span></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
-<div id="start"><div class="card"><div class="eyebrow">EIN MAGISCHES OPEN-WORLD-ABENTEUER</div><h1>Die Verlorenen Lande</h1><p>Der Nebel ist zurückgekehrt. Folge dem alten Pfad, sprich mit dem Hüter und sammle die verlorenen Magiekristalle – doch etwas Dunkles bewacht den Hain.</p><button id="play">ABENTEUER BEGINNEN</button><div class="note">Prototyp 0.37 · Erweiterte Spielwelt · Version Beta 6.3</div></div></div>
+<div id="start"><div class="card"><div class="eyebrow">EIN MAGISCHES OPEN-WORLD-ABENTEUER</div><h1>Die Verlorenen Lande</h1><p>Der Nebel ist zurückgekehrt. Folge dem alten Pfad, sprich mit dem Hüter und sammle die verlorenen Magiekristalle – doch etwas Dunkles bewacht den Hain.</p><button id="play">ABENTEUER BEGINNEN</button><div class="note">Prototyp 0.37 · Erweiterte Spielwelt</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{
@@ -756,10 +757,6 @@ function syncNoTapZone(){
  noTapEl.style.display=noTap?'block':'none';
  if(noTap){noTapEl.style.width=(innerWidth-noTap.left)+'px';noTapEl.style.height=(innerHeight-noTap.top)+'px';}
 }
-// Bogen bleibt bei 170px und rückt nur höher, wenn er sonst den Sprint-Knopf verdecken würde
-function syncBowButton(){const w=document.querySelector('#bowBtn'),s=document.querySelector('#sprint');if(!w||!s||!s.offsetHeight)return;
- w.style.top=Math.min(170,s.offsetTop-(w.offsetHeight||34)-4)+'px';}
-addEventListener('resize',()=>{syncBowButton();setTimeout(syncBowButton,400);});
 function syncSneakButton(){const j=document.querySelector('#jump'),b=document.querySelector('#sneakBtn'),c=getComputedStyle(j);
  for(const k of ['border','borderRadius','background','color','fontFamily','fontSize','fontWeight','letterSpacing','boxShadow','backdropFilter','webkitBackdropFilter','visibility','display'])b.style[k]=c[k];
  Object.assign(b.style,{position:'fixed',zIndex:'3',padding:'0',touchAction:'none',width:j.offsetWidth+'px',height:j.offsetHeight+'px',left:'auto',top:'auto',right:(parseFloat(c.right)+j.offsetWidth+12)+'px',bottom:c.bottom});
@@ -805,7 +802,7 @@ function healTick(dt){if(healWait>0){healWait-=dt;return;}if(playerHp<=0||player
 const cones=new Map(),coneMat=new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
 let syncTick=0;
 function visionUpdate(dark){
- if(syncTick++%30===0){syncBowButton();syncSneakButton();syncNoTapZone();}
+ if(syncTick++%30===0){syncSneakButton();syncNoTapZone();}
  const list=[];
  if(sneaking){const h=hero.root.position,add=(o,r)=>{if(r>0&&Math.hypot(o.position.x-h.x,o.position.z-h.z)<45)list.push([o,r]);};
   for(const f of foes)if(f.alive&&!f.fly)add(f.g,f.kind==='gnoll'?(f.chief?14:f.sight):f.custom?0:f.range*(dark?1.4:1));
