@@ -4,10 +4,7 @@ Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 
 ## Neueste gespeicherte Version
 
-1. **24.12.2026** – **Project Aetherwind Beta 7**  
-   Datei: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html). Die Position der Schaltfläche zum Ausrüsten des Bogens wird jetzt dynamisch an die verfügbare Bildschirmhöhe angepasst. Dadurch bleibt die Schaltfläche auch auf kleineren Displays besser erreichbar. Der vollständige Spielcode ist auch in `index.html` hinterlegt.
-
-2. **24.12.2026** – **Project Aetherwind Beta 6**  
+1. **24.12.2026** – **Project Aetherwind Beta 6**  
    Datei: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html). Die 3D-Karte wurde visuell erweitert: Orte wie Dorf, Zauberwald, Schneeberge, Tempel, Verlies und Gnoll-Lager werden jetzt durch passende 3D-Miniaturmodelle statt einfacher Markierungspunkte dargestellt. Die Miniaturmodelle passen ihre Größe dynamisch an den Kartenzoom an. Der vollständige Spielcode ist auch in `index.html` hinterlegt.
 
 3. **24.12.2026** – **Project Aetherwind Beta 5**  
