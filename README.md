@@ -47,12 +47,6 @@ Die bisherigen Versionen und Änderungen werden in [VERSIONEN.md](VERSIONEN.md) 
 
 Aetherwind befindet sich in aktiver Entwicklung. Ziel ist eine umfangreiche Open-World-Fantasy-Erfahrung, die kontinuierlich erweitert und verbessert wird.
 
-## 🐛 Fehler melden
-
-Wenn du einen Fehler, einen Absturz oder ein anderes Problem im Spiel entdeckst, kontaktiere bitte den Entwickler über Instagram. Beschreibe möglichst genau, was passiert ist und wie sich der Fehler reproduzieren lässt. Screenshots oder kurze Videos helfen ebenfalls bei der Untersuchung.
-
-**Instagram:** [@projectaetherwind](https://www.instagram.com/projectaetherwind/)
-
 ---
 
 # 🌍 Aetherwind – The Lost Lands
@@ -103,12 +97,6 @@ Previous versions and updates are documented in [VERSIONEN.md](VERSIONEN.md).
 ## 🚧 Development
 
 Aetherwind is actively being developed. The goal is to create a rich open-world fantasy experience that continues to grow and improve.
-
-## 🐛 Report a Bug
-
-If you discover a bug, a crash, or another problem in the game, please contact the developer on Instagram. Describe what happened and, if possible, the steps needed to reproduce the issue. Screenshots or short videos are also helpful.
-
-**Instagram:** [@projectaetherwind](https://www.instagram.com/projectaetherwind/)
 
 ---
 
