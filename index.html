@@ -1568,7 +1568,7 @@ function wear(slot,label){
  showWeapon();
 }
 const useBow=()=>wear('bow','Dein Bogen'),useShield=()=>wear('shield','Dein Schild');
-document.body.insertAdjacentHTML('beforeend','<button id="bowBtn" class="wb" style="top:min(170px,calc(100% - 218px));display:none" aria-label="Bogen ausrüsten">Bogen</button>');
+document.body.insertAdjacentHTML('beforeend','<button id="bowBtn" class="wb" style="top:170px;display:none" aria-label="Bogen ausrüsten">Bogen</button>');
 {const bb=document.querySelector('#bowBtn');bb.style.touchAction='none';
 bb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(W.bow)setBowActive(!W.bowActive);});
 bb.addEventListener('click',e=>{if(e.detail===0&&W.bow)setBowActive(!W.bowActive);});}
