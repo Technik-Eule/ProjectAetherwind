@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#101a27">
 <title>Die Verlorenen Lande – Prototyp 0.37</title>
 <style>
-:root{color-scheme:dark}*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}button{touch-action:none;-webkit-appearance:none;appearance:none}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a27;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}#game{display:block;width:100%;height:100%;touch-action:none}
+:root{color-scheme:dark}*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}button{touch-action:none;-webkit-appearance:none;appearance:none}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a27;color:#fff;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}#game{display:block;position:fixed;left:0;top:0;width:100%;height:100%;touch-action:none}
 #hud{position:fixed;inset:0;pointer-events:none}.glass{background:linear-gradient(145deg,rgba(13,25,34,.88),rgba(22,39,48,.67));border:1px solid rgba(185,221,214,.28);border-radius:13px;box-shadow:0 10px 26px #06101855,0 0 15px #8bd9d522;backdrop-filter:blur(8px)}
 #brand{position:absolute;top:12px;left:12px;padding:9px 13px;font-size:12px;font-weight:850;letter-spacing:.13em;color:#e5f1dc;text-shadow:0 0 14px #9fdb9b80}#stats{position:absolute;right:12px;top:12px;width:172px;padding:10px 12px;font-size:11px;color:#dce7dc}#stats .line{display:flex;justify-content:space-between;align-items:center}.bar{height:8px;background:#17232a;border-radius:20px;overflow:hidden;margin:5px 0 7px;border:1px solid #ffffff12}.fill{height:100%;width:100%;background:linear-gradient(90deg,#4caa75,#b5d98c);transition:width .15s}
 #quest{position:absolute;top:81px;left:12px;width:min(230px,55vw);padding:10px 12px;font-size:11px;line-height:1.45;color:#dce7dc}#quest strong{display:block;color:#f0d99d;letter-spacing:.08em;font-size:9px;margin-bottom:3px}#quest b{font-size:13px;color:#fff}#questline{color:#c1d0c4}#hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 13px;font-size:11px;color:#dce7dc;white-space:nowrap;opacity:.92}#toast{position:absolute;top:24%;left:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:750;color:#fff;text-align:center;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .25s;max-width:85vw}
@@ -26,10 +26,9 @@
  <div id="stats" class="glass"><div class="line"><b>LEBEN</b><span><span id="hptext">100</span> / 100</span></div><div class="bar"><div id="hp" class="fill"></div></div><div class="line"><b>✧ Kristalle</b><span id="crystals">0 / 4</span></div></div>
  <div id="quest" class="glass"><strong>AKTUELLES ZIEL</strong><b>Der alte Hain</b><div id="questline">Finde die vier verstreuten Magiekristalle.</div></div>
  <div id="toast"></div>
- <div id="hint" class="glass">Linker Stick: bewegen · Rechts wischen: umsehen · ✦/F: Zauber · E: interagieren</div>
 </div>
 <div id="controls"><div id="stick"><div id="knob"></div></div><button id="interact" aria-label="Interagieren">E</button><button id="attack" aria-label="Zauber wirken">✦</button><button id="jump" aria-label="Springen und gleiten">SPRUNG</button><button id="sprint" aria-label="Sprinten">SPRINT</button></div><div id="staminaPanel"><div id="staminaLabel"><span>AUSDAUER</span><span id="staminaState">BEREIT</span></div><div id="staminaBar"><div id="staminaFill"></div></div></div>
-<div id="start"><div class="card"><div class="eyebrow">EIN MAGISCHES OPEN-WORLD-ABENTEUER</div><h1>Die Verlorenen Lande</h1><p>Der Nebel ist zurückgekehrt. Folge dem alten Pfad, sprich mit dem Hüter und sammle die verlorenen Magiekristalle – doch etwas Dunkles bewacht den Hain.</p><button id="play">ABENTEUER BEGINNEN</button><div class="note">Prototyp 0.37 · Erweiterte Spielwelt</div></div></div>
+<div id="start"><div class="card"><div class="eyebrow">EIN MAGISCHES OPEN-WORLD-ABENTEUER</div><h1>Die Verlorenen Lande</h1><p>Der Nebel ist zurückgekehrt. Folge dem alten Pfad, sprich mit dem Hüter und sammle die verlorenen Magiekristalle – doch etwas Dunkles bewacht den Hain.</p><button id="play">ABENTEUER BEGINNEN</button><div class="note">Prototyp 0.37 · Erweiterte Spielwelt · Version Beta 6.4</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{
@@ -757,9 +756,15 @@ function syncNoTapZone(){
  noTapEl.style.display=noTap?'block':'none';
  if(noTap){noTapEl.style.width=(innerWidth-noTap.left)+'px';noTapEl.style.height=(innerHeight-noTap.top)+'px';}
 }
-function syncSneakButton(){const j=document.querySelector('#jump'),b=document.querySelector('#sneakBtn'),c=getComputedStyle(j),r=j.getBoundingClientRect();
+// Bogen bleibt bei 170px und rückt nur höher, wenn er sonst den Sprint-Knopf verdecken würde
+function syncBowButton(){const w=document.querySelector('#bowBtn'),s=document.querySelector('#sprint');if(!w||!s||!s.offsetHeight)return;
+ w.style.top=Math.min(170,s.offsetTop-(w.offsetHeight||34)-4)+'px';
+ // mittig zum Sprint-Knopf ausrichten (.wb setzt right mit !important)
+ w.style.setProperty('right',(parseFloat(getComputedStyle(s).right)+(s.offsetWidth-(w.offsetWidth||64))/2)+'px','important');}
+addEventListener('resize',()=>{syncBowButton();setTimeout(syncBowButton,400);});
+function syncSneakButton(){const j=document.querySelector('#jump'),b=document.querySelector('#sneakBtn'),c=getComputedStyle(j);
  for(const k of ['border','borderRadius','background','color','fontFamily','fontSize','fontWeight','letterSpacing','boxShadow','backdropFilter','webkitBackdropFilter','visibility','display'])b.style[k]=c[k];
- Object.assign(b.style,{position:'fixed',zIndex:'3',padding:'0',touchAction:'none',width:r.width+'px',height:r.height+'px',left:(r.left-r.width-12)+'px',top:r.top+'px'});
+ Object.assign(b.style,{position:'fixed',zIndex:'3',padding:'0',touchAction:'none',width:j.offsetWidth+'px',height:j.offsetHeight+'px',left:'auto',top:'auto',right:(parseFloat(c.right)+j.offsetWidth+12)+'px',bottom:c.bottom});
  if(sneaking){b.style.background='linear-gradient(145deg,#a58048,#6a5030)';b.style.borderColor='#ffe08a';}}
 // Duck- und Sitzhaltung gelten nur für das gezeichnete Bild, danach wird alles zurückgesetzt
 const drawScene=renderer.render.bind(renderer),poseRay=new THREE.Raycaster(),poseBox=new THREE.Box3(),DOWN=new THREE.Vector3(0,-1,0);
@@ -802,7 +807,7 @@ function healTick(dt){if(healWait>0){healWait-=dt;return;}if(playerHp<=0||player
 const cones=new Map(),coneMat=new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false});
 let syncTick=0;
 function visionUpdate(dark){
- if(syncTick++%30===0){syncSneakButton();syncNoTapZone();}
+ if(syncTick++%30===0){syncBowButton();syncSneakButton();syncNoTapZone();}
  const list=[];
  if(sneaking){const h=hero.root.position,add=(o,r)=>{if(r>0&&Math.hypot(o.position.x-h.x,o.position.z-h.z)<45)list.push([o,r]);};
   for(const f of foes)if(f.alive&&!f.fly)add(f.g,f.kind==='gnoll'?(f.chief?14:f.sight):f.custom?0:f.range*(dark?1.4:1));
@@ -1520,7 +1525,7 @@ N0=things.length;grassInst.visible=false;
 // ===== Oberfläche 0.24: Charakterfenster, Aufgaben, Ausrüstung, Interaktionsanzeige, runde Minikarte =====
 const mapEl=$('#map'),brandEl=$('#brand'),statsEl=$('#stats'),questBox=$('#quest'),keyVerbs={'Händlerin':'Sprechen','Bürgermeister':'Sprechen',Elfe:'Sprechen',Gildenmeister:'Sprechen',Schatz:'Öffnen',Lagerschatz:'Öffnen',Gipfelschatz:'Öffnen',Portal:'Betreten',Kochstelle:'Kochen',Pferd:'Aufsteigen','Magischer Wolf':'Aufsteigen',Drache:'Aufsteigen',Ostturm:'Aktivieren',Gipfelturm:'Aktivieren',Seeturm:'Aktivieren',Schrein:'Berühren',Kraut:'Sammeln',Erz:'Sammeln'};
 Object.defineProperty(questLine,'textContent',{set(){},get(){return '';},configurable:true});weaponLine.style.display='none';
-document.head.insertAdjacentHTML('beforeend','<style>#stats{right:auto!important;left:calc(var(--sl,0px) + 12px)!important;top:12px!important;pointer-events:auto;cursor:pointer}#brand{display:none!important}#brand.show{display:block!important;left:50%!important;transform:translateX(-50%);top:12px;font-size:13px}#quest{top:92px!important;opacity:0;transition:opacity .4s;pointer-events:none}#quest.show{opacity:1}#map{border-radius:50%!important;left:auto!important;right:calc(var(--sr,0px) + 12px)!important;top:10px!important;width:110px!important;height:110px!important;transform:none!important;opacity:.95!important;border:2px solid #e8d39b!important}#map.big{left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(78vh,420px)!important;height:min(78vh,420px)!important;border-radius:14px!important;z-index:7}#menuBtn{display:none!important}#spellBtn{display:none!important}#prompt{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);padding:7px 15px;border-radius:999px;background:#101c26ea;border:1px solid #e8d39b;color:#fff;font-size:12px;font-weight:800;z-index:3;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}#prompt.show{opacity:1}#panel .row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff14}#panel .done{opacity:.55;text-decoration:line-through}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>#stats{right:auto!important;left:calc(var(--sl,0px) + 12px)!important;top:12px!important;pointer-events:auto;cursor:pointer}#brand{display:none!important}#brand.show{display:block!important;left:50%!important;transform:translateX(-50%);top:12px;font-size:13px}#quest{top:118px!important;opacity:0;transition:opacity .4s;pointer-events:none}#quest.show{opacity:1}#map{border-radius:50%!important;left:auto!important;right:calc(var(--sr,0px) + 12px)!important;top:10px!important;width:110px!important;height:110px!important;transform:none!important;opacity:.95!important;border:2px solid #e8d39b!important}#map.big{left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(78vh,420px)!important;height:min(78vh,420px)!important;border-radius:14px!important;z-index:7}#menuBtn{display:none!important}#spellBtn{display:none!important}#prompt{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);padding:7px 15px;border-radius:999px;background:#101c26ea;border:1px solid #e8d39b;color:#fff;font-size:12px;font-weight:800;z-index:3;opacity:0;transition:opacity .15s;pointer-events:none;white-space:nowrap}#prompt.show{opacity:1}#panel .row{display:flex;justify-content:space-between;border-bottom:1px solid #ffffff14}#panel .done{opacity:.55;text-decoration:line-through}</style>');
 document.body.insertAdjacentHTML('beforeend','<div id="prompt"></div>');const promptEl=$('#prompt');
 statsEl.insertAdjacentHTML('beforeend','<div style="font-size:9px;color:#9fb8a8;margin-top:3px">Tippen: Charakter · Inventar · Aufgaben</div>');
 statsEl.addEventListener('click',()=>openPanel('char'));
@@ -1568,7 +1573,7 @@ function wear(slot,label){
  showWeapon();
 }
 const useBow=()=>wear('bow','Dein Bogen'),useShield=()=>wear('shield','Dein Schild');
-document.body.insertAdjacentHTML('beforeend','<button id="bowBtn" class="wb" style="top:170px;display:none" aria-label="Bogen ausrüsten">Bogen</button>');
+document.body.insertAdjacentHTML('beforeend','<button id="bowBtn" class="wb" style="top:min(170px,calc(100% - 218px));display:none" aria-label="Bogen ausrüsten">Bogen</button>');
 {const bb=document.querySelector('#bowBtn');bb.style.touchAction='none';
 bb.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(W.bow)setBowActive(!W.bowActive);});
 bb.addEventListener('click',e=>{if(e.detail===0&&W.bow)setBowActive(!W.bowActive);});}
