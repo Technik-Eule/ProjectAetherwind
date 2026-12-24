@@ -4,8 +4,11 @@ Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 
 ## Neueste gespeicherte Version
 
-1. **24.12.2026** – **Project Aetherwind Beta 6**  
-   Datei: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html). Die 3D-Karte wurde visuell erweitert: Orte wie Dorf, Zauberwald, Schneeberge, Tempel, Verlies und Gnoll-Lager werden jetzt durch passende 3D-Miniaturmodelle statt einfacher Markierungspunkte dargestellt. Die Miniaturmodelle passen ihre Größe dynamisch an den Kartenzoom an.
+1. **24.12.2026** – **Project Aetherwind Beta 7**  
+   Datei: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html). Überarbeitet die mobile Bedienoberfläche: Die Spiel-Leinwand füllt den Viewport zuverlässig aus, die Quest-Anzeige sitzt weiter unten, die Schleich-Schaltfläche wird dynamisch rechts neben der Sprung-Schaltfläche ausgerichtet und die Bogen-Schaltfläche passt ihre Position relativ zum Sprint-Knopf an, um Überlagerungen zu vermeiden. Die übrigen Spielinhalte aus Beta 6 bleiben erhalten.
+
+2. **24.12.2026** – **Project Aetherwind Beta 6**  
+   Datei: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html). Die 3D-Karte wurde visuell erweitert: Orte wie Dorf, Zauberwald, Schneeberge, Tempel, Verlies und Gnoll-Lager werden durch passende 3D-Miniaturmodelle statt einfacher Markierungspunkte dargestellt. Die Miniaturmodelle passen ihre Größe dynamisch an den Kartenzoom an.
 
 3. **24.12.2026** – **Project Aetherwind Beta 5**  
    Datei: [ProjectAetherwindBeta5.html](ProjectAetherwindBeta5.html). Aufbauend auf Beta 4 ergänzt diese Version einen Schleichmodus mit 120-Grad-Sichtfeldern und sichtbaren Gegner-Sichtbereichen, natürliche Lebensregeneration nach sechs Sekunden ohne Schaden (2 Lebenspunkte pro Sekunde), Gnoll-Schamanen, die nahe Gnolle heilen, sowie Moorschleime, die sich beim Besiegen in kleinere Schleime teilen. Hainwächter lassen zusätzliche Ausrüstung fallen; optionale Umrandungen markieren Gegner rot und Verbündete gelb.
