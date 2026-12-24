@@ -22,7 +22,7 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 - ❤️ Natürliche Lebensregeneration: Nach sechs Sekunden ohne erlittenen Schaden regeneriert der Spieler zwei Lebenspunkte pro Sekunde
 - 🛡️ Hainwächter lassen beim Besiegen zusätzliche Ausrüstung fallen, darunter Schild, Bogen oder Keule
 - 🔴 Optionale Umrandungen zur besseren Unterscheidung von Gegnern (rot) und Verbündeten (gelb)
-- 🗺️ Eine neue 3D-Karte mit Drehung, Orientierung und Zentrierung auf die eigene Position
+- 🗺️ Eine 3D-Karte mit Drehung, Orientierung und Zentrierung auf die eigene Position; Orte werden durch passende, maßstabsabhängig skalierte 3D-Miniaturmodelle dargestellt
 - 💾 Automatischer Spielstand und vier manuelle Speicherplätze; Spielstände können geladen und einzeln gelöscht werden
 - ⚔️ Waffen wie Keule, Speer und Schwert mit begrenzter Haltbarkeit
 - ⚙️ Chunk-basiertes Nachladen der Außenwelt und Freigeben entfernter Bereiche zur Verbesserung der Performance
@@ -33,7 +33,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta5.html](ProjectAetherwindBeta5.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html).
 
 ### Hinweis zur Startdatei
 
@@ -42,6 +42,10 @@ Die Datei `index.html` enthält immer den vollständigen Inhalt der neuesten ver
 ## 📚 Versionsübersicht
 
 Die bisherigen Versionen und Änderungen werden in [VERSIONEN.md](VERSIONEN.md) dokumentiert.
+
+## 🐞 Fehler melden / Bug Reports
+
+Fehler und Probleme können direkt über [GitHub Issues](https://github.com/Technik-Eule/ProjectAetherwind/issues) gemeldet werden.
 
 ## 🚧 Entwicklung
 
@@ -73,7 +77,7 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 - ❤️ Natural health regeneration: after six seconds without taking damage, the player regenerates two health points per second
 - 🛡️ Defeated Grove Guardians can drop additional equipment, including a shield, bow, or club
 - 🔴 Optional outlines to distinguish enemies (red) from allies (yellow)
-- 🗺️ A new 3D map with rotation, compass orientation, and recentering on the player's position
+- 🗺️ A 3D map with rotation, compass orientation, and recentering on the player's position; locations are represented by matching 3D miniature models that scale with map zoom
 - 💾 Automatic saving and four manual save slots; saved games can be loaded or deleted individually
 - ⚔️ Weapons such as clubs, spears, and swords with limited durability
 - ⚙️ Chunk-based streaming of the outer world, unloading distant areas to improve performance
@@ -84,7 +88,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta5.html](ProjectAetherwindBeta5.html).
+Latest saved beta file: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html).
 
 ### Note about the start file
 
