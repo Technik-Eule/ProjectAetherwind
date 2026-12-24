@@ -25,6 +25,7 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 - 🗺️ Eine 3D-Karte mit Drehung, Orientierung und Zentrierung auf die eigene Position; Orte werden durch passende, maßstabsabhängig skalierte 3D-Miniaturmodelle dargestellt
 - 💾 Automatischer Spielstand und vier manuelle Speicherplätze; Spielstände können geladen und einzeln gelöscht werden
 - ⚔️ Waffen wie Keule, Speer und Schwert mit begrenzter Haltbarkeit
+- 🏹 Die Schaltfläche zum Ausrüsten des Bogens passt ihre vertikale Position dynamisch an die verfügbare Bildschirmhöhe an, damit sie auch auf kleineren Displays besser erreichbar bleibt
 - ⚙️ Chunk-basiertes Nachladen der Außenwelt und Freigeben entfernter Bereiche zur Verbesserung der Performance
 
 ## 🎮 Spielen
@@ -33,7 +34,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html).
 
 ### Hinweis zur Startdatei
 
@@ -80,6 +81,7 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 - 🗺️ A 3D map with rotation, compass orientation, and recentering on the player's position; locations are represented by matching 3D miniature models that scale with map zoom
 - 💾 Automatic saving and four manual save slots; saved games can be loaded or deleted individually
 - ⚔️ Weapons such as clubs, spears, and swords with limited durability
+- 🏹 The bow-equip button dynamically adjusts its vertical position to the available screen height, improving accessibility on smaller displays
 - ⚙️ Chunk-based streaming of the outer world, unloading distant areas to improve performance
 
 ## 🎮 Play
@@ -88,7 +90,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta6.html](ProjectAetherwindBeta6.html).
+Latest saved beta file: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html).
 
 ### Note about the start file
 
