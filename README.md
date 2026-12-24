@@ -16,6 +16,12 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 - 👹 Verschiedene Gegner und Kreaturen mit eigenen Varianten in den neuen Biomen: Sandreißer, Dünenplünderer, Glutfänge und Aschenschleicher
 - 🐺 Sieben verteilte Gnoll-Lager sowie ein großes Gnoll-Hauptlager mit Miniboss
 - 🐾 Umherziehende Gnoll-Patrouillen
+- 🧙 Gnoll-Schamanen, die nahegelegene Gnolle im Kampf regelmäßig heilen
+- 🟢 Neue Moorschleime, die sich beim Besiegen in kleinere Schleime teilen
+- 🥷 Schleichmodus mit 120-Grad-Sichtfeldern: Gegner erkennen den Spieler abhängig von Blickrichtung und Nähe; Sichtbereiche werden beim Schleichen sichtbar dargestellt
+- ❤️ Natürliche Lebensregeneration: Nach sechs Sekunden ohne erlittenen Schaden regeneriert der Spieler zwei Lebenspunkte pro Sekunde
+- 🛡️ Hainwächter lassen beim Besiegen zusätzliche Ausrüstung fallen, darunter Schild, Bogen oder Keule
+- 🔴 Optionale Umrandungen zur besseren Unterscheidung von Gegnern (rot) und Verbündeten (gelb)
 - 🗺️ Eine neue 3D-Karte mit Drehung, Orientierung und Zentrierung auf die eigene Position
 - 💾 Automatischer Spielstand und vier manuelle Speicherplätze; Spielstände können geladen und einzeln gelöscht werden
 - ⚔️ Waffen wie Keule, Speer und Schwert mit begrenzter Haltbarkeit
@@ -27,7 +33,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta4.html](ProjectAetherwindBeta4.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta5.html](ProjectAetherwindBeta5.html).
 
 ### Hinweis zur Startdatei
 
@@ -67,6 +73,12 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 - 👹 Different enemies, including biome-specific variants: Sand Reavers, Dune Raiders, Emberfangs, and Ash Stalkers
 - 🐺 Seven Gnoll camps across the world, plus a large main Gnoll camp featuring a miniboss
 - 🐾 Roaming Gnoll patrols
+- 🧙 Gnoll shamans who periodically heal nearby Gnolls during combat
+- 🟢 New swamp slimes that split into smaller slimes when defeated
+- 🥷 Stealth mode with 120-degree enemy vision: detection depends on facing direction and distance, with visible enemy vision areas while sneaking
+- ❤️ Natural health regeneration: after six seconds without taking damage, the player regenerates two health points per second
+- 🛡️ Defeated Grove Guardians can drop additional equipment, including a shield, bow, or club
+- 🔴 Optional outlines to distinguish enemies (red) from allies (yellow)
 - 🗺️ A new 3D map with rotation, compass orientation, and recentering on the player's position
 - 💾 Automatic saving and four manual save slots; saved games can be loaded or deleted individually
 - ⚔️ Weapons such as clubs, spears, and swords with limited durability
@@ -78,11 +90,11 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta4.html](ProjectAetherwindBeta4.html).
+Latest saved beta file: [ProjectAetherwindBeta5.html](ProjectAetherwindBeta5.html).
 
 ### Note about the start file
 
-The `index.html` file always contains the complete contents of the latest published game version. Whenever a new version is released, `index.html` is updated accordingly so the regular GitHub Pages link always launches the latest version. Numbered version files are preserved separately.
+The `index.html` file always contains the complete contents of the latest published game version. Whenever a new version is released, `index.html` is updated accordingly so the regular GitHub Pages link always launches the current version. Numbered version files are preserved separately.
 
 ## 📚 Version History
 
