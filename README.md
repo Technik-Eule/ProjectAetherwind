@@ -10,12 +10,16 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 
 ## ✨ Inhalte und Features
 
-- 🌲 Eine frei erkundbare Fantasy-Spielwelt
-- 👹 Verschiedene Gegner und Kreaturen
-- 🐺 Mehrere Gnoll-Lager mit jeweils mehreren Gnolls
-- 🏕️ Ein großes Gnoll-Hauptlager mit einem Miniboss
+- 🌲 Eine frei erkundbare Fantasy-Spielwelt mit einer auf ungefähr 900 × 900 Spieleinheiten erweiterten Außenwelt
+- 🏜️ Neue Biome: Wüstengebiete im Osten und Südosten sowie die Aschelande im Westen
+- 🏔️ Vier begehbare Berge mit gewundenen Aufstiegswegen und schneebedeckten Gipfeln
+- 👹 Verschiedene Gegner und Kreaturen mit eigenen Varianten in den neuen Biomen: Sandreißer, Dünenplünderer, Glutfänge und Aschenschleicher
+- 🐺 Sieben verteilte Gnoll-Lager sowie ein großes Gnoll-Hauptlager mit Miniboss
 - 🐾 Umherziehende Gnoll-Patrouillen
-- 🗺️ Neue Gebiete, Orte und Abenteuerinhalte – fortlaufend in Entwicklung
+- 🗺️ Eine neue 3D-Karte mit Drehung, Orientierung und Zentrierung auf die eigene Position
+- 💾 Automatischer Spielstand und vier manuelle Speicherplätze; Spielstände können geladen und einzeln gelöscht werden
+- ⚔️ Waffen wie Keule, Speer und Schwert mit begrenzter Haltbarkeit
+- ⚙️ Chunk-basiertes Nachladen der Außenwelt und Freigeben entfernter Bereiche zur Verbesserung der Performance
 
 ## 🎮 Spielen
 
@@ -57,12 +61,16 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 
 ## ✨ Content and Features
 
-- 🌲 An explorable fantasy world
-- 👹 Different enemies and creatures
-- 🐺 Several Gnoll camps, each containing multiple Gnolls
-- 🏕️ A large main Gnoll camp featuring a miniboss
+- 🌲 An explorable fantasy world with an expanded outer world of approximately 900 × 900 game units
+- 🏜️ New biomes: desert regions in the east and southeast, and the Ashlands in the west
+- 🏔️ Four climbable mountains with winding ascent paths and snow-covered peaks
+- 👹 Different enemies, including biome-specific variants: Sand Reavers, Dune Raiders, Emberfangs, and Ash Stalkers
+- 🐺 Seven Gnoll camps across the world, plus a large main Gnoll camp featuring a miniboss
 - 🐾 Roaming Gnoll patrols
-- 🗺️ New regions, locations, and adventure content – continuously in development
+- 🗺️ A new 3D map with rotation, compass orientation, and recentering on the player's position
+- 💾 Automatic saving and four manual save slots; saved games can be loaded or deleted individually
+- ⚔️ Weapons such as clubs, spears, and swords with limited durability
+- ⚙️ Chunk-based streaming of the outer world, unloading distant areas to improve performance
 
 ## 🎮 Play
 

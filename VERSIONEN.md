@@ -5,7 +5,7 @@ Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 ## Neueste gespeicherte Version
 
 1. **24.12.2026** – **Project Aetherwind Beta 4**  
-   Datei: [ProjectAetherwindBeta4.html](ProjectAetherwindBeta4.html). Neue gespeicherte Spielversion; `index.html` wurde auf denselben Inhalt aktualisiert.
+   Datei: [ProjectAetherwindBeta4.html](ProjectAetherwindBeta4.html). Gegenüber Beta 3 deutlich erweiterte Außenwelt (ungefähr 900 × 900 Spieleinheiten) mit Wüste, Aschelanden und vier begehbaren Bergen. Außerdem sieben Gnoll-Lager, biomeigene Gegner-Varianten, eine drehbare 3D-Karte, vier manuelle Speicherplätze plus automatischer Spielstand sowie Waffen mit Haltbarkeit. Die Außenwelt wird chunk-basiert geladen und entfernte Bereiche werden zur Performance-Verbesserung freigegeben. `index.html` enthält denselben vollständigen Spielcode.
 
 2. **24.12.2026** – **Project Aetherwind Beta 3**  
    Datei: [ProjectAetherwindBeta3.html](ProjectAetherwindBeta3.html). Vorherige gespeicherte Spielversion.
