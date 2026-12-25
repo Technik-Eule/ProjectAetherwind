@@ -26,6 +26,11 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 - 💾 Automatischer Spielstand und vier manuelle Speicherplätze; Spielstände können geladen und einzeln gelöscht werden
 - ⚔️ Waffen wie Keule, Speer und Schwert mit begrenzter Haltbarkeit
 - 📱 Überarbeitete mobile Steuerungsanordnung: Die Schleich-Schaltfläche wird dynamisch rechts neben der Sprung-Schaltfläche ausgerichtet; die Bogen-Schaltfläche passt ihre Höhe und Position relativ zum Sprint-Knopf an, damit sich die Bedienelemente weniger überdecken. Die Quest-Anzeige wurde weiter nach unten verschoben und die Spiel-Leinwand füllt den Viewport zuverlässig aus.
+- 🪂 Neuer Gleiter mit ausklappbaren Flügeln und dynamischer Flug-/Gleitbewegung
+- 🐉 Ein Drache kann als Reittier genutzt werden; Auf- und Absteigen sowie Landen sind Teil der Steuerung
+- ❄️ Neue Frostlager mit eisigem Lagerdesign und angepassten Frostgegnern
+- 🕳️ Neues Höhlengebiet mit eigener Karte und eigener Atmosphäre
+- 🛒 Waffen aus dem Rucksack können im Laden wieder verkauft werden; der Verkaufspreis richtet sich nach Seltenheit und Haltbarkeit
 - ⚙️ Chunk-basiertes Nachladen der Außenwelt und Freigeben entfernter Bereiche zur Verbesserung der Performance
 
 ## 🎮 Spielen
@@ -34,7 +39,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta8.html](ProjectAetherwindBeta8.html).
 
 ### Hinweis zur Startdatei
 
@@ -82,6 +87,11 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 - 💾 Automatic saving and four manual save slots; saved games can be loaded or deleted individually
 - ⚔️ Weapons such as clubs, spears, and swords with limited durability
 - 📱 Refined mobile controls: the stealth button is dynamically aligned to the right of the jump button, while the bow button adjusts its height and position relative to the sprint button to reduce control overlap. The quest display has been moved lower, and the game canvas reliably fills the viewport.
+- 🪂 New glider with unfolding wings and dynamic gliding movement
+- 🐉 A dragon can be used as a mount, including mounting, dismounting, and landing
+- ❄️ New frost camps with an icy visual design and adapted frost enemies
+- 🕳️ New cave region with its own map and atmosphere
+- 🛒 Weapons in the backpack can be sold at shops; the selling price depends on rarity and durability
 - ⚙️ Chunk-based streaming of the outer world, unloading distant areas to improve performance
 
 ## 🎮 Play
@@ -90,7 +100,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta7.html](ProjectAetherwindBeta7.html).
+Latest saved beta file: [ProjectAetherwindBeta8.html](ProjectAetherwindBeta8.html).
 
 ### Note about the start file
 
