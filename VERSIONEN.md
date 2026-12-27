@@ -4,8 +4,8 @@ Die gespeicherten Spielversionen sind hier **neueste zuerst** aufgelistet.
 
 ## Neueste gespeicherte Version
 
-1. **27.12.2026** – **Project Aetherwind Beta 8.100**  
-   Datei: [ProjectAetherwindBeta8.100.html](ProjectAetherwindBeta8.100.html). Neue Einstiegshandlung im alten Hain: Sprich mit dem Hüter, sammle vier verstreute Magiekristalle und bringe sie zum Schrein zurück. Nach Abschluss weist der Hüter den Weg nach Norden.
+1. **27.12.2026** – **Project Aetherwind Beta 9**  
+   Datei: [ProjectAetherwindBeta9.html](ProjectAetherwindBeta9.html). Neue Einstiegshandlung im alten Hain: Sprich mit dem Hüter, sammle vier verstreute Magiekristalle und bringe sie zum Schrein zurück. Nach Abschluss weist der Hüter den Weg nach Norden.
 
 2. **25.12.2026** – **Project Aetherwind Beta 8**  
    Datei: [ProjectAetherwindBeta8.html](ProjectAetherwindBeta8.html). Ergänzt einen ausklappbaren Gleiter mit eigener Fluganimation, einen reitbaren Drachen, ein neues Höhlengebiet mit eigener Kartenansicht, zwei Frostlager mit eisigem Design und Frostgegnern sowie die Möglichkeit, Waffen aus dem Rucksack abhängig von Seltenheit und Haltbarkeit zu verkaufen.
