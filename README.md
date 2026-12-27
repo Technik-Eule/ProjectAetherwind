@@ -10,6 +10,7 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 
 ## ✨ Inhalte und Features
 
+- 🌿 Neue Einstiegshandlung im alten Hain: Sprich mit dem Hüter, finde vier verstreute Magiekristalle und bringe sie zum Schrein zurück. Nach Abschluss weist der Hüter den Weg nach Norden.
 - 🌲 Eine frei erkundbare Fantasy-Spielwelt mit einer auf ungefähr 900 × 900 Spieleinheiten erweiterten Außenwelt
 - 🏜️ Neue Biome: Wüstengebiete im Osten und Südosten sowie die Aschelande im Westen
 - 🏔️ Vier begehbare Berge mit gewundenen Aufstiegswegen und schneebedeckten Gipfeln
@@ -39,7 +40,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta8.html](ProjectAetherwindBeta8.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta8.100.html](ProjectAetherwindBeta8.100.html).
 
 ### Hinweis zur Startdatei
 
@@ -71,6 +72,7 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 
 ## ✨ Content and Features
 
+- 🌿 New opening quest in the Old Grove: speak with the Keeper, find four scattered magic crystals, and return them to the shrine. After completing the quest, the Keeper points the way north.
 - 🌲 An explorable fantasy world with an expanded outer world of approximately 900 × 900 game units
 - 🏜️ New biomes: desert regions in the east and southeast, and the Ashlands in the west
 - 🏔️ Four climbable mountains with winding ascent paths and snow-covered peaks
@@ -100,7 +102,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta8.html](ProjectAetherwindBeta8.html).
+Latest saved beta file: [ProjectAetherwindBeta8.100.html](ProjectAetherwindBeta8.100.html).
 
 ### Note about the start file
 
