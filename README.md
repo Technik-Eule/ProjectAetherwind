@@ -32,6 +32,10 @@ Aetherwind ist ein fortlaufend entwickeltes Open-World-Spiel. Erkunde die Welt, 
 - ❄️ Neue Frostlager mit eisigem Lagerdesign und angepassten Frostgegnern
 - 🕳️ Neues Höhlengebiet mit eigener Karte und eigener Atmosphäre
 - 🛒 Waffen aus dem Rucksack können im Laden wieder verkauft werden; der Verkaufspreis richtet sich nach Seltenheit und Haltbarkeit
+- 🪓 Bäume können mit einer Axt gefällt werden; das Holz fällt zu Boden und lässt sich einsammeln.
+- ⛏️ Bergbau mit einer Spitzhacke: Felsen liefern Erz und gelegentlich seltene Kristalle.
+- 🦊 Ein junger Fuchs kann mit Fisch gezähmt werden, folgt dir anschließend, warnt vor nahen Gegnern und spürt gelegentlich Fundstellen auf.
+- 🍲 Zubereitete Gerichte gewähren zeitlich begrenzte Effekte, darunter Kälteschutz und verbesserte Ausdauer.
 - ⚙️ Chunk-basiertes Nachladen der Außenwelt und Freigeben entfernter Bereiche zur Verbesserung der Performance
 
 ## 🎮 Spielen
@@ -40,7 +44,7 @@ Die aktive Website-Version ist – sofern GitHub Pages aktiviert ist – direkt 
 
 **[Aetherwind spielen](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta9.html](ProjectAetherwindBeta9.html).
+Die neueste gespeicherte Beta-Datei: [ProjectAetherwindBeta10.html](ProjectAetherwindBeta10.html).
 
 ### Hinweis zur Startdatei
 
@@ -94,6 +98,10 @@ Aetherwind is an open-world game in active development. Explore the world, face 
 - ❄️ New frost camps with an icy visual design and adapted frost enemies
 - 🕳️ New cave region with its own map and atmosphere
 - 🛒 Weapons in the backpack can be sold at shops; the selling price depends on rarity and durability
+- 🪓 Trees can be felled with an axe; the fallen wood can be collected.
+- ⛏️ Mining with a pickaxe: rocks yield ore and occasionally rare crystals.
+- 🦊 A young fox can be tamed with fish. It follows you, warns you about nearby enemies, and occasionally discovers dig sites.
+- 🍲 Cooked meals grant temporary effects, including cold protection and improved stamina.
 - ⚙️ Chunk-based streaming of the outer world, unloading distant areas to improve performance
 
 ## 🎮 Play
@@ -102,7 +110,7 @@ When GitHub Pages is enabled, the active website version can be played directly 
 
 **[Play Aetherwind](https://technik-eule.github.io/ProjectAetherwind/)**
 
-Latest saved beta file: [ProjectAetherwindBeta9.html](ProjectAetherwindBeta9.html).
+Latest saved beta file: [ProjectAetherwindBeta10.html](ProjectAetherwindBeta10.html).
 
 ### Note about the start file
 
