@@ -177,12 +177,23 @@ function farInit(){
  for(const o of scene.children){
   if(skip.has(o)||o.isLight||o.isCamera)continue;
   box.setFromObject(o);if(box.isEmpty())continue;box.getSize(size);
-  const r=Math.hypot(size.x,size.z)/2;if(r>40)continue; // sehr große Objekte immer zeigen
+  const r=Math.hypot(size.x,size.z)/2;if(r>70)continue; // sehr große Objekte immer zeigen
   box.getCenter(c);farList.push({o,r,dx:c.x-o.position.x,dz:c.z-o.position.z,far:false});}
 }
+// Phase 15: feststehende Instanz-Gruppen (z. B. Höhlenfelsen, Waldring) nur in der Nähe zeichnen
+let instList=null;
+function instFar(p){
+ if(!instList){instList=[];const mx=new THREE.Matrix4(),v=new THREE.Vector3();scene.updateMatrixWorld(true);
+  scene.traverse(o=>{if(!o.isInstancedMesh||o.frustumCulled||o===meadow||o===rain||!o.count)return;const b=new THREE.Box3();
+   for(let i=0;i<o.count;i++){o.getMatrixAt(i,mx);b.expandByPoint(v.setFromMatrixPosition(mx).applyMatrix4(o.matrixWorld));}
+   const c=b.getCenter(new THREE.Vector3()),r=Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z)/2;
+   if(r<90)instList.push({o,x:c.x,z:c.z,r,ver:o.instanceMatrix.version,off:false});});}
+ for(const e of instList){const moved=e.o.instanceMatrix.version!==e.ver, // bewegte Gruppen nie ausblenden
+   off=!moved&&Math.hypot(e.x-p.x,e.z-p.z)-e.r>(e.off?135:145);if(off!==e.off){e.off=off;e.o.layers.set(off?1:0);}}}
 function farUpdate(p){
  if(!farList)farInit();
  if(farTick++%15)return;
+ instFar(p);
  for(const e of farList){const far=Math.hypot(e.o.position.x+e.dx-p.x,e.o.position.z+e.dz-p.z)-e.r>(e.far?130:140);
   if(far!==e.far){e.far=far;e.o.traverse(q=>q.layers.set(far?1:0));}}
 }
@@ -203,6 +214,7 @@ const grassGeo=new THREE.BufferGeometry();const gv=[],gi=[];for(let i=0;i<3;i++)
 const KEEP_OUT=[[-100,-70,13],[126,-52,13],[24,-126,17],[58,-124,20],[95,-122,19],[118,-92,17],[105,108,46],[-98,-12,13],[112,12,13],[47,39,20],[100,55,24],[0,-112,12],[25,-20,6],[70,10,6],[-70,40,6],[-30,-10,5],[60,-40,5],[-82,-85,5],[0,-29,7],[-15,-70,7],[50,-70,8],[-60,90,7],[100,-20,7],[-100,40,7],[-70,-35,3],[9,-104,3],[-4,-24,3],[4,-8,2.5],[-9,-17,2.5],[10,-30,2.5],[-13,-43,2.5],[6,-15,3],[-8,-34,3],[13,-41,3],[62,-90,8],[-25,68,17],[-55,-40,3],[-64,-52,3],[30,40,3],[-48,-30,3]];KEEP_OUT.push(...SITES.map(q=>[q[0],q[1],15]));
 const blockedAt=(x,z,m=0)=>{if(Math.hypot(x+110,z+265)<92)return true;for(const k of KEEP_OUT)if(Math.hypot(x-k[0],z-k[1])<k[2]+m)return true;return false;};
 for(const k in PONDS)KEEP_OUT.push([PONDS[k][0],PONDS[k][1],12]);
+KEEP_OUT.push([-80,170,34]); // Waldlichtung für das Siegeltor
 const treePositions=[];
 for(let i=0;i<190;i++){let x=(Math.random()-.5)*270,z=(Math.random()-.5)*270;if(Math.abs(x)<5&&z<19&&z>-95)continue;if(Math.hypot(x-15,z+12)<8)continue;if(blockedAt(x,z,1.8))continue;treePositions.push({x,z,s:.72+Math.random()*.63});}
 const treeTrunkInst=new THREE.InstancedMesh(new THREE.CylinderGeometry(.16,.3,2.9,8),M.bark,treePositions.length);
@@ -547,7 +559,7 @@ window.addEventListener('pointerdown',beginCameraLook,true);
 window.addEventListener('pointermove',moveCameraLook,true);
 window.addEventListener('pointerup',endLook,true);
 window.addEventListener('pointercancel',endLook,true);
-window.addEventListener('blur',()=>{lookPointer=null;});function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy),max=37;if(l>max){dx=dx/l*max;dy=dy/l*max;}joystick.x=dx/max;joystick.y=dy/max;knob.style.transform=`translate(${dx}px,${dy}px)`;}stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===stickId)moveStick(e);});function releaseStick(){dragging=false;joystick={x:0,y:0};knob.style.transform='';}let stickId=null;
+window.addEventListener('blur',()=>{lookPointer=null;});function moveStick(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy),k=window.UI_K||1,max=37*k;if(l>max){dx=dx/l*max;dy=dy/l*max;}joystick.x=dx/max;joystick.y=dy/max;knob.style.transform=`translate(${dx/k}px,${dy/k}px)`;}stick.addEventListener('pointerdown',e=>{dragging=true;stick.setPointerCapture(e.pointerId);moveStick(e);});stick.addEventListener('pointermove',e=>{if(dragging&&e.pointerId===stickId)moveStick(e);});function releaseStick(){dragging=false;joystick={x:0,y:0};knob.style.transform='';}let stickId=null;
 stick.addEventListener('pointerdown',e=>{stickId=e.pointerId;},true);
 const endStick=e=>{if(dragging&&e.pointerId===stickId)releaseStick();};
 for(const ev of ['pointerup','pointercancel'])addEventListener(ev,endStick,true);
@@ -598,7 +610,7 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture']){
   else if(!wasCancel&&W.bow&&W.bowActive)toast('Gedrückt halten zum Zielen, dann loslassen.');
  });
 }
-function interact(){if(extInteract())return;const pos=hero.root.position;let nearest=null,dist=2.8;for(const c of crystals){if(c.taken)continue;const d=c.g.position.distanceTo(pos);if(d<dist){dist=d;nearest={type:'crystal',data:c};}}const dk=keeper.root.position.distanceTo(pos);if(dk<3&&dk<dist){nearest={type:'keeper'};dist=dk;}if(!nearest){toast('Nichts in unmittelbarer Nähe.');return;}if(nearest.type==='crystal'){nearest.data.taken=true;nearest.data.g.visible=false;crystalCount++;updateHud();toast('Magiekristall gefunden!');if(crystalCount===4){completed=true;questLine.textContent='Alle Kristalle sind zurück. Sprich erneut mit dem Hüter.';toast('Alle vier Kristalle gesammelt!');}}else{if(completed){questLine.textContent='Der alte Hain ist erwacht – dein Abenteuer beginnt erst.';toast('Hüter: „Du hast den Hain gerettet. Folge nun dem Licht nach Norden.“');}else toast('Hüter: „Vier Kristalle liegen im Hain. Bring ihr Licht zurück zum Schrein.“');}}
+function interact(){if(errandInteract())return;if(extInteract())return;const pos=hero.root.position;let nearest=null,dist=2.8;for(const c of crystals){if(c.taken)continue;const d=c.g.position.distanceTo(pos);if(d<dist){dist=d;nearest={type:'crystal',data:c};}}const dk=keeper.root.position.distanceTo(pos);if(dk<3&&dk<dist){nearest={type:'keeper'};dist=dk;}if(!nearest){toast('Nichts in unmittelbarer Nähe.');return;}if(nearest.type==='crystal'){nearest.data.taken=true;nearest.data.g.visible=false;crystalCount++;updateHud();toast('Magiekristall gefunden!');if(crystalCount===4){completed=true;questLine.textContent='Alle Kristalle sind zurück. Sprich erneut mit dem Hüter.';toast('Alle vier Kristalle gesammelt!');}}else{if(completed){questLine.textContent='Der alte Hain ist erwacht – dein Abenteuer beginnt erst.';toast('Hüter: „Du hast den Hain gerettet. Folge nun dem Licht nach Norden.“');}else toast('Hüter: „Vier Kristalle liegen im Hain. Bring ihr Licht zurück zum Schrein.“');}}
 // Zu Fuß reagiert E sofort. Im Sattel: kurz tippen = benutzen/aufheben, halten = absteigen.
 const DISMOUNT_MS=450;let dismountTimer=0;
 const interactBtn=document.querySelector('#interact');
@@ -617,10 +629,38 @@ document.querySelector('#play').addEventListener('click',()=>{gameStarted=true;A
 const clock=new THREE.Clock();let elapsed=0,damageFlash=0,gaitPhase=0,locomotionBlend=0,sprintBlend=0;
 let fps120=false;try{fps120=localStorage.getItem('vl-fps120')==='1';}catch(e){}
 let nextFrame=0;
+// ===== Beta 12 Phase 8: Fotomodus – Spiel angehalten, Anzeigen aus, Kamera frei um die Figur =====
+let PHOTO=null;
+function photoStart(){
+ if(PHOTO)return;if(ERF){ERF.photo=1;erfStore();}const t=hero.root.position.clone();t.y+=1.4;const o=camera.position.clone().sub(t),d=clamp(o.length(),2.5,14);
+ document.head.insertAdjacentHTML('beforeend','<style id="photoCss">body.photo *{visibility:hidden!important}body.photo canvas.photoView,body.photo #photoUI,body.photo #photoUI *{visibility:visible!important}#photoUI{position:fixed;inset:0;z-index:9999;touch-action:none;user-select:none;-webkit-user-select:none}#photoUI button{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 12px)}#photoUI.clean button{display:none}</style>');
+ document.body.insertAdjacentHTML('beforeend','<div id="photoUI"><button class="act">✕ Foto beenden</button></div>');
+ const ui=document.getElementById('photoUI'),pts=new Map();let moved=0;
+ // Sprechblasen und Quest-Markierung nicht mit fotografieren
+ const signs=[...(VL?Object.values(VL.bubbles):[]),...(EV?[EV.mark]:[])].filter(o=>o.visible);signs.forEach(o=>o.visible=false);
+ PHOTO={t,d,yaw:Math.atan2(o.x,o.z),pitch:clamp(Math.asin(o.y/(o.length()||1)),-.05,1.2),pos:camera.position.clone(),quat:camera.quaternion.clone(),signs,ui};
+ joystick.x=joystick.y=0;renderer.domElement.classList.add('photoView');document.body.classList.add('photo');
+ ui.querySelector('button').onclick=photoEnd;
+ ui.onpointerdown=e=>{if(e.target!==ui)return;e.preventDefault();ui.setPointerCapture(e.pointerId);if(!pts.size)moved=0;pts.set(e.pointerId,[e.clientX,e.clientY]);};
+ ui.onpointermove=e=>{const q=pts.get(e.pointerId);if(!q||!PHOTO)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];moved+=Math.abs(dx)+Math.abs(dy);
+  if(pts.size===1){PHOTO.yaw-=dx*.008;PHOTO.pitch=clamp(PHOTO.pitch+dy*.006,-.05,1.2);}
+  else{const r=[...pts].find(([id])=>id!==e.pointerId)[1],a=Math.hypot(q[0]-r[0],q[1]-r[1]),b=Math.hypot(e.clientX-r[0],e.clientY-r[1]);if(a&&b)PHOTO.d=clamp(PHOTO.d*a/b,2.5,14);moved=99;}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);};
+ // kurzes Tippen blendet den Beenden-Knopf aus und wieder ein
+ ui.onpointerup=e=>{if(pts.delete(e.pointerId)&&!pts.size&&moved<8)ui.classList.toggle('clean');};
+ ui.onpointercancel=e=>pts.delete(e.pointerId);
+ ui.onwheel=e=>{PHOTO.d=clamp(PHOTO.d*(e.deltaY>0?1.1:.9),2.5,14);};
+}
+function photoFrame(){const {t,d,yaw,pitch}=PHOTO,x=t.x+Math.sin(yaw)*Math.cos(pitch)*d,z=t.z+Math.cos(yaw)*Math.cos(pitch)*d;
+ camera.position.set(x,Math.max(t.y+Math.sin(pitch)*d,groundHeight(x,z)+.3),z);camera.lookAt(t);renderer.render(scene,camera);}
+function photoEnd(){if(!PHOTO)return;camera.position.copy(PHOTO.pos);camera.quaternion.copy(PHOTO.quat);PHOTO.signs.forEach(o=>o.visible=true);PHOTO.ui.remove();
+ document.getElementById('photoCss').remove();document.body.classList.remove('photo');PHOTO=null;}
+// Tastatur während des Fotos sperren, Esc beendet
+addEventListener('keydown',e=>{if(!PHOTO)return;e.stopImmediatePropagation();e.preventDefault();if(e.key==='Escape')photoEnd();},true);
 function animate(){requestAnimationFrame(animate);
 // Bildraten-Begrenzer: 60 oder 120 Bilder pro Sekunde
 const now=performance.now(),step=1000/(fps120?120:60);if(now<nextFrame-1.5)return;nextFrame+=step;if(now-nextFrame>step)nextFrame=now+step;
-const dt=Math.min(clock.getDelta(),.04);if(m3){jumpQueued=false;m3.render();return;}if(isPaused()){jumpQueued=false;renderer.render(scene,camera);return;}elapsed+=dt;const movement=new THREE.Vector3();
+const dt=Math.min(clock.getDelta(),.04);if(PHOTO){photoFrame();return;}if(m3){jumpQueued=false;m3.render();return;}if(isPaused()){jumpQueued=false;renderer.render(scene,camera);return;}elapsed+=dt;const movement=new THREE.Vector3();
 if(gameStarted){
  if(keys.w||keys.arrowup)movement.z-=1;if(keys.s||keys.arrowdown)movement.z+=1;
  if(keys.a||keys.arrowleft)movement.x-=1;if(keys.d||keys.arrowright)movement.x+=1;
@@ -887,9 +927,10 @@ function syncNoTapZone(){
 }
 // Bogen bleibt bei 170px und rückt nur höher, wenn er sonst den Sprint-Knopf verdecken würde
 function syncBowButton(){const w=document.querySelector('#bowBtn'),s=document.querySelector('#sprint');if(!w||!s||!s.offsetHeight)return;
- w.style.top=Math.min(170,s.offsetTop-(w.offsetHeight||34)-4)+'px';
- // mittig zum Sprint-Knopf ausrichten (.wb setzt right mit !important)
- w.style.setProperty('right',(parseFloat(getComputedStyle(s).right)+(s.offsetWidth-(w.offsetWidth||64))/2)+'px','important');}
+ const k=window.UI_TOP||1,r=s.getBoundingClientRect(),need=r.top/k-(w.offsetHeight||34)-4,m=document.querySelector('#map').getBoundingClientRect().bottom/k+4,side=need<m;
+ // mittig über Sprint; reicht die Höhe nicht, links neben die Fackel (.wb setzt right mit !important)
+ w.style.top=(side?84:Math.min(170,need))+'px';
+ w.style.setProperty('right',(side?192:(innerWidth-r.left-r.width/2)/k-(w.offsetWidth||64)/2)+'px','important');}
 addEventListener('resize',()=>{syncBowButton();setTimeout(syncBowButton,400);});
 function syncSneakButton(){const j=document.querySelector('#jump'),b=document.querySelector('#sneakBtn'),c=getComputedStyle(j);
  for(const k of ['border','borderRadius','background','color','fontFamily','fontSize','fontWeight','letterSpacing','boxShadow','backdropFilter','webkitBackdropFilter','visibility','display'])b.style[k]=c[k];
@@ -1314,6 +1355,225 @@ const HB=(()=>{
 const clockHour=()=>(((W.t-.05)*24+6)%24+24)%24;
 const twilight=()=>{const h=clockHour();return (h>=5&&h<7)||(h>=17&&h<19);};
 function dayLight(){const h=clockHour(),x=h>=5&&h<7?(h-5)/2:h>=7&&h<17?1:h>=17&&h<19?(19-h)/2:0;return .12+.88*x*x*(3-2*x);}
+// ===== Tagesablauf der fünf Dorfbewohner (Beta 12, Phase 1) – nicht Teil des Spielstands =====
+const VD=(()=>{
+ const H=[[38,28,.3],[52,26,-.4],[58,40,1.6],[50,52,3.1],[36,48,2.4]];
+ const at2=([x,z,r],d)=>[x+Math.sin(r)*d,z+Math.cos(r)*d];
+ return {door:H.map(h=>at2(h,2.35)),front:H.map(h=>at2(h,4.2)),
+  work:[[[31.5,34],[33.5,38.5]],[[61,29],[63.5,32.5]],[[63,47],[59,49]],[[42,53],[44.5,56]],[[31,41.5],[34,40]]],
+  market:{0:[43.3,40.4],2:[45.6,40.6],4:[47.8,39.6]},
+  evening:[[46,44],[48.5,43.5],[44,45.5],[50,40.5],[47,46]],
+  via:[[42,33],[50,34],[56,34],[62,35],[53,45],[43,47],[38,39],[64,44],[44,50],[55,50],[33,43]],
+  // Sperrkreise: Häuser, Marktstand mit Händlerin, Bürgermeister, Kiste
+  block:[...H.map(h=>[h[0],h[1],3.6]),[45,37.6,2],[42,42,1.1],[41,36.5,1.4]]};
+})();
+function vClear(a,b){const dx=b[0]-a[0],dz=b[1]-a[1],l=dx*dx+dz*dz;
+ for(const [x,z,r] of VD.block){if(Math.hypot(a[0]-x,a[1]-z)<r||Math.hypot(b[0]-x,b[1]-z)<r)continue;
+  const t=l?clamp(((x-a[0])*dx+(z-a[1])*dz)/l,0,1):0;if(Math.hypot(a[0]+dx*t-x,a[1]+dz*t-z)<r)return false;}
+ return true;}
+// kürzester Weg über die festen Wegpunkte (Dijkstra, nur beim Zielwechsel)
+function vRoute(from,to){const n=[from,to,...VD.via,...VD.front],d=n.map((_,i)=>i?Infinity:0),prev=[],done=[];
+ for(;;){let u=-1;for(let i=0;i<n.length;i++)if(!done[i]&&d[i]<Infinity&&(u<0||d[i]<d[u]))u=i;
+  if(u<0||u===1)break;done[u]=true;
+  for(let i=1;i<n.length;i++){if(done[i]||!vClear(n[u],n[i]))continue;const c=d[u]+Math.hypot(n[i][0]-n[u][0],n[i][1]-n[u][1]);if(c<d[i]){d[i]=c;prev[i]=u;}}}
+ const path=[];for(let i=1;i>0;i=prev[i])path.unshift(n[i]);return path.length?path:[to];}
+const vPhase=(h,i)=>h<6||h>=19?'home':h<8?'morning':h>=17?'evening':(h>=12&&h<13&&VD.market[i])?'market':'work';
+const vGoal=(f,i)=>f.phase==='home'?VD.door[i]:f.phase==='morning'?VD.front[i]:f.phase==='work'?VD.work[i][f.spot]:f.phase==='market'?VD.market[i]:VD.evening[i];
+let vHour=null;
+function villagers(dt){const h=clockHour();
+ // Zeitsprung (Laden, Schlafen am Lagerfeuer): Bewohner stehen direkt dort, wo sie um diese Zeit wären
+ const jump=vHour===null||Math.min(Math.abs(h-vHour),24-Math.abs(h-vHour))>.25;vHour=h;
+ folk.forEach((f,i)=>{const g=f.g,phase=vPhase(h,i);
+  if(jump){f.phase=phase;f.spot=0;f.path=[];f.speed=0;f.wait=0;f.stay=16+i*2;f.inside=phase==='home';
+   const q=vGoal(f,i);g.position.set(q[0],0,q[1]);g.rotation.set(0,Math.atan2(45-q[0],40-q[1]),0,'YXZ');}
+  else if(phase!==f.phase){const leaving=f.inside;f.phase=phase;f.spot=0;f.stay=16+i*2;f.inside=false;
+   f.wait=leaving?i*1.6:i*.5;if(leaving)f.inside=true;f.path=null;}
+  if(f.wait>0){f.wait-=dt;}
+  else{
+   if(f.path===null){const p=[g.position.x,g.position.z],front=VD.front[i];
+    // aus der Haustür immer erst gerade nach vorn
+    const atDoor=Math.hypot(p[0]-VD.door[i][0],p[1]-VD.door[i][1])<1.9;
+    const start=atDoor?front:p,goal=f.phase==='home'?front:vGoal(f,i);
+    f.path=[...(atDoor?[front]:[]),...vRoute(start,goal),...(f.phase==='home'?[VD.door[i]]:[])];f.inside=false;}
+  }
+  let moving=false;
+  if(f.wait<=0&&f.path&&f.path.length&&!(f.greet>0)){const [tx,tz]=f.path[0],dx=tx-g.position.x,dz=tz-g.position.z,dist=Math.hypot(dx,dz);
+   if(dist<.03)f.path.shift();
+   else{moving=true;const turn=Math.atan2(Math.sin(Math.atan2(dx,dz)-g.rotation.y),Math.cos(Math.atan2(dx,dz)-g.rotation.y));
+    g.rotation.y+=clamp(turn,-5*dt,5*dt);
+    // erst drehen, dann gehen; vor dem letzten Ziel sanft abbremsen
+    const want=1.6*Math.max(0,Math.cos(turn))*(f.path.length===1?clamp(dist/.8,.25,1):1);
+    f.speed+=clamp(want-f.speed,-6*dt,3*dt);const step=Math.min(dist,f.speed*dt);
+    g.position.x+=dx/dist*step;g.position.z+=dz/dist*step;}}
+  else{f.speed=0;
+   if(f.wait<=0&&f.path&&!f.path.length){if(f.phase==='home')f.inside=true;
+    else{const look=f.phase==='market'?[45,37]:f.phase==='evening'?[47,43]:f.phase==='morning'?[45,40]:[g.position.x+Math.sin(i*2.1),g.position.z+Math.cos(i*2.1)];
+     const a=Math.atan2(look[0]-g.position.x,look[1]-g.position.z)-g.rotation.y;g.rotation.y+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-3*dt,3*dt);
+     if(f.phase==='work'&&(f.stay-=dt)<0){f.stay=14+i*2;f.spot^=1;f.path=null;}}}}
+  g.visible=!f.inside;
+  const work=!moving&&f.phase==='work'&&f.path&&!f.path.length;
+  g.rotation.x=moving?.07*f.speed/1.6:work?.16*Math.max(0,Math.sin(elapsed*2.4+f.p)):0;
+  g.position.y=groundHeight(g.position.x,g.position.z)+(moving?Math.abs(Math.sin(elapsed*7+f.p))*.06*f.speed/1.6:0);
+ });
+}
+// ===== Beta 12 Phase 5: Grüße, Laternen, Glühwürmchen (nicht Teil des Spielstands) =====
+let VL=null;
+function villageBubble(text){const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d');
+ x.fillStyle='rgba(20,30,28,.85)';x.fillRect(0,0,512,96);x.fillStyle='#f3e9c4';x.font='600 40px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(text,256,50,490);
+ const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthWrite:false,fog:false,toneMapped:false}));sp.scale.set(3.2,.6,1);return sp;}
+function villageLife(dt){
+ if(!VL){const lm=new THREE.MeshBasicMaterial({color:0xffc45a}),lg=new THREE.SphereGeometry(.11,8,6);
+  const pos=new Float32Array(120),base=[];for(let i=0;i<40;i++)base.push([32+(i*13.7%30),24+(i*7.3%32),i*1.7]);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  const flies=new THREE.Points(geo,new THREE.PointsMaterial({color:0xd8ff7a,size:.13,transparent:true,depthWrite:false}));flies.frustumCulled=false;scene.add(flies);
+  VL={flies,base,lamps:folk.map(f=>{const m=new THREE.Mesh(lg,lm);m.position.set(.42,.85,.15);f.g.add(m);return m;}),bubbles:{}};}
+ const h=clockHour(),night=h>=19.5||h<5.5,dusk=h>=17.5||h<6.5,hp=hero.root.position;
+ folk.forEach((f,i)=>{const g=f.g;VL.lamps[i].visible=dusk;f.cool=Math.max(0,(f.cool||0)-dt);
+  const dx=hp.x-g.position.x,dz=hp.z-g.position.z;
+  if(!(f.greet>0)&&!f.cool&&g.visible&&!sneaking&&Math.hypot(dx,dz)<2.4&&Math.abs(hp.y-g.position.y)<2){
+   const t=h<11?'Guten Morgen!':h<17?['Schöner Tag, nicht wahr?','Viel zu tun heute.','Warst du schon am Markt?'][i%3]:h<19?'Feierabend, endlich!':'Gute Nacht, Reisender.';
+   if(VL.bubbles[i]){const o=VL.bubbles[i];scene.remove(o);o.material.map.dispose();o.material.dispose();}
+   scene.add(VL.bubbles[i]=villageBubble(t));f.greet=3.5;f.cool=30;}
+  const b=VL.bubbles[i];
+  if(f.greet>0){f.greet-=dt;const a=Math.atan2(dx,dz)-g.rotation.y;g.rotation.y+=clamp(Math.atan2(Math.sin(a),Math.cos(a)),-6*dt,6*dt);}
+  if(b){b.visible=f.greet>0&&g.visible;b.position.set(g.position.x,g.position.y+2.1,g.position.z);}
+ });
+ VL.flies.visible=night;
+ if(night){const a=VL.flies.geometry.attributes.position;VL.base.forEach(([x,z,o],i)=>{const px=x+Math.sin(elapsed*.4+o)*1.2,pz=z+Math.cos(elapsed*.33+o*2)*1.2;
+  a.setXYZ(i,px,groundHeight(px,pz)+.9+Math.sin(elapsed*1.3+o)*.45,pz);});a.needsUpdate=true;}
+}
+// ===== Beta 12 Phase 6: Markt-Botengang (eigener Speicherschlüssel, Spielstandformat unverändert) =====
+// s: 0 Auftrag offen, 1 Korb holen, 2 Korb bringen, 3 erledigt bis zum nächsten Morgen
+let ER={s:0,who:0},EV=null,erHour=null;
+try{const d=JSON.parse(localStorage.getItem('vl-errand'));if(d&&[0,1,2,3].includes(d.s)&&d.who>=0&&d.who<5)ER={s:d.s,who:d.who|0};}catch(_){}
+const erStore=()=>{try{localStorage.setItem('vl-errand',JSON.stringify(ER));}catch(_){}};
+const ER_BASKET=[47,39.2],ER_GOLD=15;
+function errandUpdate(){
+ if(!EV){const basket=new THREE.Group(),m=new THREE.MeshLambertMaterial({color:0x9a6a32});
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.34,10),m);body.position.y=.17;basket.add(body);
+  const grip=new THREE.Mesh(new THREE.TorusGeometry(.28,.035,6,14,Math.PI),m);grip.position.y=.34;basket.add(grip);
+  basket.position.set(ER_BASKET[0],groundHeight(ER_BASKET[0],ER_BASKET[1]),ER_BASKET[1]);
+  const mark=villageBubble('❗ Botengang');mark.scale.set(1.9,.36,1);scene.add(basket,mark);EV={basket,mark};}
+ const h=clockHour();
+ if(ER.s===3&&erHour!==null&&((erHour<6&&h>=6)||(h<erHour-1&&h>=5.9&&h<12))){ER={s:0,who:(ER.who+1)%5};erStore();}
+ erHour=h;
+ const g=folk[ER.who].g;EV.basket.visible=ER.s===1;
+ EV.mark.visible=ER.s===1||((ER.s===0||ER.s===2)&&g.visible);
+ const p=ER.s===1?EV.basket.position:g.position;EV.mark.position.set(p.x,p.y+(ER.s===1?1.1:2.65),p.z);
+}
+function errandInteract(){
+ if(!EV||W.mount||ER.s===3)return false;const p=hero.root.position,f=folk[ER.who];
+ const t=ER.s===1?EV.basket.position:f.g.position;
+ if((ER.s!==1&&!f.g.visible)||Math.hypot(t.x-p.x,t.z-p.z)>(ER.s===1?1.7:2.4)||Math.abs(t.y-p.y)>2)return false;
+ if(ER.s===0){ER.s=1;f.greet=3;toast('Botengang: Hol bitte meinen Korb am Marktstand ab.');}
+ else if(ER.s===1){ER.s=2;toast('Korb genommen. Bring ihn zurück (Markierung ❗).');}
+ else{ER.s=3;f.greet=3;W.inv.Gold+=ER_GOLD;updateHud();toast('Danke! Du erhältst '+ER_GOLD+' Gold.');}
+ erStore();if(ER.s===3)saveGame(false);return true;
+}
+// ===== Beta 12 Phase 9: Erfolge, Schmetterlinge, Regenbogen =====
+const ERF_LIST=[['walk1','Wanderer','1 km zurücklegen'],['walk5','Weltenbummler','5 km zurücklegen'],['gold1','Sparfuchs','100 Gold besitzen'],['gold5','Schatzmeister','500 Gold besitzen'],['errand','Guter Nachbar','Einen Botengang erledigen'],['photo','Fotograf','Den Fotomodus benutzen'],['bow','Regenbogenjäger','Einen Regenbogen erleben']];
+let ERF={m:0,got:{}},XT=null;
+const RAINBOW_CHANCE=1/1000; // pro Regenende am Tag
+try{const d=JSON.parse(localStorage.getItem('vl-erfolge'));if(d&&d.got)ERF={m:+d.m||0,got:d.got,photo:d.photo};}catch(_){}
+const erfStore=()=>{try{localStorage.setItem('vl-erfolge',JSON.stringify(ERF));}catch(_){}};
+function erfHtml(){return `<div class="r2"><span>Erfolge <b>${ERF_LIST.filter(e=>ERF.got[e[0]]).length}/${ERF_LIST.length}</b><br><small>${ERF_LIST.map(([k,n,t])=>(ERF.got[k]?'★ ':'☆ ')+n+' – '+t).join('<br>')}</small></span></div>`;}
+function extraUpdate(dt){
+ const p=hero.root.position;
+ if(!XT){const cols=[0xffb13b,0x6fc8ff,0xfff06a,0xff7fb0],wg=new THREE.PlaneGeometry(.16,.2);wg.translate(.08,0,0);wg.rotateX(-Math.PI/2);
+  const flies=[];for(let i=0;i<10;i++){const g=new THREE.Group(),m=new THREE.MeshBasicMaterial({color:cols[i%4],side:THREE.DoubleSide});
+   const a=new THREE.Mesh(wg,m),b=new THREE.Mesh(wg,m);b.scale.x=-1;g.add(a,b);scene.add(g);flies.push({g,a,b,x:p.x+Math.sin(i*2.4)*(4+i),z:p.z+Math.cos(i*2.4)*(4+i),o:i*1.9});}
+  const bow=new THREE.Group();[0xff5a5a,0xffa23c,0xffe44d,0x59d66b,0x4aa8ff,0x9a6bff].forEach((c,i)=>bow.add(new THREE.Mesh(new THREE.RingGeometry(86-i*2.4,88.4-i*2.4,48,1,0,Math.PI),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:0,depthWrite:false,fog:false,side:THREE.DoubleSide}))));
+  bow.visible=false;scene.add(bow);XT={flies,bow,t:0,wx:W.weather,last:p.clone(),check:0};}
+ const h=clockHour(),rain=W.weather===1||W.weather===3||W.weather===5,day=h>=7&&h<18;
+ // Schmetterlinge: nur tagsüber und bei trockenem Wetter, bleiben in der Nähe
+ XT.flies.forEach(f=>{f.g.visible=day&&!rain&&p.x<600&&snowAt(p.x,p.z)<.3;if(!f.g.visible)return;
+  if(Math.hypot(f.x-p.x,f.z-p.z)>28){const a=Math.random()*6.283;f.x=p.x+Math.sin(a)*22;f.z=p.z+Math.cos(a)*22;}
+  const x=f.x+Math.sin(elapsed*.5+f.o)*2,z=f.z+Math.cos(elapsed*.41+f.o*2)*2;
+  f.g.rotation.y=Math.atan2(x-f.g.position.x,z-f.g.position.z)||0;f.g.position.set(x,groundHeight(x,z)+1+Math.sin(elapsed*2+f.o)*.35,z);
+  f.a.rotation.z=Math.sin(elapsed*16+f.o)*1.1;f.b.rotation.z=-f.a.rotation.z;});
+ // Regenbogen: erscheint 40 Sekunden lang, wenn der Regen tagsüber aufhört
+ if(W.weather!==XT.wx){const wasRain=XT.wx===1||XT.wx===3;XT.wx=W.weather;
+  if(wasRain&&!rain&&day&&p.x<600&&Math.random()<RAINBOW_CHANCE){XT.t=40;XT.bow.position.set(p.x,groundHeight(p.x,p.z)-6,p.z-150);W.inv.Gold+=500;playerHp=100;updateHud();saveGame(false);toast('Ein seltener Regenbogen im Norden! +500 Gold und volle Lebenskraft.');ERF.got.bow||erfGive('bow');}}
+ XT.t=Math.max(0,XT.t-dt);XT.bow.visible=XT.t>0&&!rain&&p.x<600;
+ if(XT.bow.visible)XT.bow.children.forEach(m=>m.material.opacity=.18*Math.min(1,XT.t/6,(40-XT.t)/3));
+ // Erfolge: Strecke zählen (Sprünge durch Reisen/Laden zählen nicht)
+ const step=Math.hypot(p.x-XT.last.x,p.z-XT.last.z);if(step<1.5)ERF.m+=step;XT.last.copy(p);
+ if((XT.check-=dt)<0){XT.check=4;const ok={walk1:ERF.m>=1000,walk5:ERF.m>=5000,gold1:W.inv.Gold>=100,gold5:W.inv.Gold>=500,errand:ER.s===3,photo:ERF.photo};
+  const next=ERF_LIST.find(([k])=>ok[k]&&!ERF.got[k]);if(next)erfGive(next[0]);else erfStore();}
+}
+function erfGive(k){ERF.got[k]=1;erfStore();const n=ERF_LIST.find(e=>e[0]===k)[1];setTimeout(()=>toast('★ Erfolg freigeschaltet: '+n),k==='bow'?3500:0);}
+// ===== Beta 12 Phase 14: Flüsterwald – Tor, Schild, Weg, vielfältige Bäume, Schatten (nur Bewuchs, ohne Kollision) =====
+let JG=null,jgDim=0,jgSeen=false,jgLow=false;
+function jgRatio(){renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,fps120?Math.min(pixelCap,1):pixelCap)*(jgLow?.8:1));renderer.setSize(innerWidth,innerHeight);}
+addEventListener('resize',()=>setTimeout(()=>{if(jgLow)jgRatio();},50));
+const JA=[-80,170],JB=[70,306],JL=Math.hypot(150,136),JU=[150/JL,136/JL];
+const jgPos=(s,t)=>[JA[0]+JU[0]*s-JU[1]*t,JA[1]+JU[1]*s+JU[0]*t];
+const jgTrail=s=>Math.sin(s/JL*Math.PI*3)*8, JGATE=JL/2, JEDGE=-34;
+function jungleBuild(){
+ let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const busy=[...things.map(t=>[t.obj.position.x,t.obj.position.z,5]),...foes.map(f=>[f.g.position.x,f.g.position.z,6]),
+  ...places.filter(p=>Math.hypot(p[1]+80,p[2]-170)>5&&Math.hypot(p[1]-70,p[2]-320)>20).map(p=>[p[1],p[2],13]),
+  ...KEEP_OUT.filter(k=>Math.hypot(k[0]+80,k[1]-170)>5&&Math.hypot(k[0]-70,k[1]-320)>30)];
+ const free=(x,z,m)=>Math.hypot(x+80,z-170)>12.5+m&&Math.hypot(x-70,z-320)>17+m&&!(Math.abs(x-70)<6&&z<322&&z>296)&&groundHeight(x,z)>WL+.5&&!busy.some(q=>Math.hypot(x-q[0],z-q[1])<q[2]);
+ const cells={},d=new THREE.Object3D(),col=new THREE.Color();
+ const put=(type,c,x,y,z,sx,sy,sz,ry=0,tx=0,tz=0)=>{const k=Math.floor(x/36)+','+Math.floor(z/36),o=cells[k]||(cells[k]={});d.position.set(x,y,z);d.scale.set(sx,sy,sz);d.rotation.set(tx,ry,tz);d.updateMatrix();(o[type]||(o[type]=[])).push([d.matrix.clone(),c]);};
+ const pick=a=>a[Math.floor(R()*a.length)],LEAF=[0x1f4526,0x2f5a2c,0x41702f,0x24492f,0x55702a,0x1c3d33],BARK=[0x4a3423,0x33261c,0x5b4a35,0x3d3f2c];
+ const scatter=(n,clear,margin,fn)=>{for(let i=0;i<n;i++){const s=-8+R()*(JL+16),t=(R()-.5)*64;
+   if(Math.abs(t-jgTrail(s))<clear)continue;if(Math.abs(s-JGATE)<clear+1.2&&t<jgTrail(JGATE))continue;const [x,z]=jgPos(s,t);if(free(x,z,margin))fn(x,groundHeight(x,z),z);}};
+ // vier Baumarten: Schirmbaum, Nadelbaum, Knorreiche (Kronenbüschel), schiefer Urwaldriese
+ scatter(700,2.6,2,(x,y,z)=>{const kind=Math.floor(R()*4),h=4.5+R()*4.5,w=.7+R()*.9,bark=pick(BARK),leaf=pick(LEAF),lean=kind===3?(R()-.5)*.4:(R()-.5)*.1;
+  put('trunk',bark,x,y+h/2,z,w*(kind===3?1.7:1),h/5.2,w*(kind===3?1.7:1),R()*6,lean,lean*.6);
+  const cx=x-lean*.6*h/2,cz=z+lean*h/2,top=y+h;
+  if(kind===0){put('leaf',leaf,cx,top+.4,cz,3.6+R(),.8,3.6+R(),R()*6);put('leaf',pick(LEAF),cx+R()*2-1,top+1.2,cz+R()*2-1,2.4,.7,2.4,R()*6);}
+  else if(kind===1){for(let q=0;q<3;q++)put('cone',leaf,cx,top-1.2+q*1.35,cz,2.6-q*.6,2,2.6-q*.6,R()*6);}
+  else{for(let q=0;q<(kind===2?4:3);q++){const r=1.5+R()*1.2;put('leaf',q?pick(LEAF):leaf,cx+R()*4-2,top+R()*1.8-.4,cz+R()*4-2,r,r*(.55+R()*.4),r,R()*6,R()*.6,R()*.6);}
+   put('trunk',bark,cx+.7,top-1,cz,w*.35,.5,w*.35,R()*6,0,-.8);}});
+ // oberes Blätterdach schließt die Lücken
+ scatter(420,0,2,(x,y,z)=>put('leaf',pick(LEAF),x,y+8.2+R()*2,z,3+R()*2,.6+R()*.5,3+R()*2,R()*6));
+ scatter(320,2.8,2,(x,y,z)=>put('vine',pick([0x3f6b2a,0x567a2c]),x,y+4.3+R()*1.4,z,1+R(),.7+R()*1.1,1+R(),R()*6));
+ scatter(800,2.2,.5,(x,y,z)=>{const k=.4+R()*1.1;put('bush',pick(LEAF),x,y+.35*k,z,k,k*(.5+R()*.5),k,R()*6);});
+ scatter(2200,1.5,0,(x,y,z)=>{const k=.5+R();put('fern',pick([0x4f8a34,0x2f6b3a,0x6b9a32]),x,y+.05,z,k,k*(.7+R()*.9),k,R()*6);});
+ scatter(450,1.6,0,(x,y,z)=>put('bud',pick([0xd8486a,0xe8c23c,0x9b6bff,0xf2f0e0]),x,y+.25+R()*.4,z,1,1,1,R()*6));
+ const mat0=c=>new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide});
+ // Erdweg: Hauptpfad und Abzweig vom Tor, dem Gelände angepasst
+ const ribbon=(pts,w)=>{const v=[],ix=[];pts.forEach(([x,z],i)=>{const p=pts[Math.max(0,i-1)],n=pts[Math.min(pts.length-1,i+1)],dx=n[0]-p[0],dz=n[1]-p[1],l=Math.hypot(dx,dz)||1;
+   for(const e of [-1,1]){const px=x-dz/l*w*e,pz=z+dx/l*w*e;v.push(px,groundHeight(px,pz)+.07,pz);}if(i){const k=i*2;ix.push(k-2,k-1,k,k-1,k+1,k);}});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new THREE.Mesh(g,mat0(0x7a5f3e));m.receiveShadow=true;scene.add(m);};
+ const main=[],side=[];for(let q=10;q<=JL-12;q+=1.5)main.push(jgPos(q,jgTrail(q)));for(let t=JEDGE-7;t<jgTrail(JGATE);t+=1.5)side.push(jgPos(JGATE,t));side.push(jgPos(JGATE,jgTrail(JGATE)));
+ ribbon(main,1.3);ribbon(side,1.5);
+ // überwuchertes Tor mit Schild, Vorderseite zeigt aus dem Wald hinaus
+ {const [x,z]=jgPos(JGATE,JEDGE),gate=new THREE.Group();gate.position.set(x,groundHeight(x,z),z);gate.rotation.y=Math.atan2(JU[1],-JU[0]);scene.add(gate);
+  const stone=mat0(0x77776a),moss=mat0(0x46702c),box=new THREE.BoxGeometry(1,1,1),blob=new THREE.IcosahedronGeometry(1,0);
+  const part=(g,m,p,sc,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(...p);o.scale.set(...sc);o.rotation.z=rz;gate.add(o);return o;};
+  for(const e of [-1,1]){part(box,stone,[e*3,2.6,0],[1.3,5.2,1.3]);part(box,stone,[e*3,.3,0],[1.8,.6,1.8]);
+   for(let i=0;i<9;i++)part(blob,moss,[e*(3+(R()-.4)),i*.62+R()*.4,.6-R()*1.2],[.35+R()*.35,.3+R()*.3,.35]);
+   for(let i=0;i<7;i++)part(box,moss,[e*(3+R()*1.2-.6),3.4+R(),.72],[.07,1.2+R()*2.4,.07],(R()-.5)*.25);}
+  part(box,stone,[0,5.5,0],[8,.8,1.2]);
+  for(let i=0;i<22;i++)part(blob,i%2?moss:mat0(0x2f5a2c),[-4.2+i*.4,5.9+R()*.6,R()*.8-.4],[.5+R()*.5,.35+R()*.4,.6]);
+  for(let i=0;i<10;i++)part(box,moss,[-2.4+R()*4.8,4.7,R()<.5?.65:-.65],[.06,.5+R()*.8,.06]);
+  const c=document.createElement('canvas');c.width=512;c.height=160;const g=c.getContext('2d');g.fillStyle='#6b4a2a';g.fillRect(0,0,512,160);g.strokeStyle='#3a2614';g.lineWidth=12;g.strokeRect(6,6,500,148);
+  g.fillStyle='#f4e3b5';g.textAlign='center';g.textBaseline='middle';g.font='700 76px serif';g.fillText('Flüsterwald',256,84,470);
+  part(new THREE.PlaneGeometry(3.4,1.06),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),color:0xcfcfcf}),[0,3.9,.75],[1,1,1]);
+  for(const e of [-1,1])part(box,mat0(0x3a2614),[e*1.4,4.75,.72],[.06,.75,.06]);}
+ const fv=[];for(let i=0;i<6;i++){const q=i*1.047,c=Math.cos(q),n=Math.sin(q);fv.push(0,0,0,c*.75-n*.18,.45,n*.75+c*.18,c*.75+n*.18,.45,n*.75-c*.18);}
+ const fern=new THREE.BufferGeometry();fern.setAttribute('position',new THREE.Float32BufferAttribute(fv,3));fern.computeVertexNormals();
+ const geos={trunk:new THREE.CylinderGeometry(.2,.46,5.2,6,1,true),vine:new THREE.CylinderGeometry(.03,.03,2.4,3,1,true),leaf:new THREE.IcosahedronGeometry(1,0),bush:new THREE.IcosahedronGeometry(1,0),cone:new THREE.ConeGeometry(1,1,7),fern,bud:new THREE.OctahedronGeometry(.11)},white=new THREE.MeshLambertMaterial({color:0xffffff}),leafy=mat0(0xffffff);
+ JG=Object.entries(cells).map(([k,o])=>{const [i,j]=k.split(',').map(Number),cx=i*36+18,cz=j*36+18,group=new THREE.Group();
+  for(const [type,list] of Object.entries(o)){const geo=geos[type].clone();geo.boundingSphere=new THREE.Sphere(new THREE.Vector3(cx,groundHeight(cx,cz)+5,cz),38);
+   const m=new THREE.InstancedMesh(geo,type==='fern'?leafy:white,list.length);m.userData.small=type==='fern'||type==='bud'||type==='vine'||type==='bush';list.forEach(([mx,c],n)=>{m.setMatrixAt(n,mx);m.setColorAt(n,col.set(c));});group.add(m);}
+  scene.add(group);return {group,cx,cz};});
+ // Schatten unter dem Blätterdach: Licht nur während des Zeichnens dämpfen, danach zurücksetzen
+ const lights=[];scene.traverse(o=>{if(o.isDirectionalLight||o.isHemisphereLight||o.isAmbientLight)lights.push(o);});
+ const draw=renderer.render.bind(renderer);
+ renderer.render=(sc,cam)=>{if(sc!==scene||jgDim<.01)return draw(sc,cam);const old=lights.map(l=>l.intensity);lights.forEach(l=>l.intensity*=1-jgDim);draw(sc,cam);lights.forEach((l,i)=>l.intensity=old[i]);};
+}
+function jungleUpdate(){if(!JG)jungleBuild();const p=hero.root.position;for(const c of JG){const d=Math.hypot(p.x-c.cx,p.z-c.cz);c.group.visible=d<105;if(d<105)for(const m of c.group.children)if(m.userData.small)m.visible=d<52;}
+ const dx=p.x-JA[0],dz=p.z-JA[1],q=dx*JU[0]+dz*JU[1],t=-dx*JU[1]+dz*JU[0],h=clockHour();
+ const deep=p.x<600?clamp((33-Math.abs(t))/10,0,1)*clamp(Math.min(q,JL-q)/14,0,1):0;
+ jgDim+=(deep*(h>=7&&h<18?.62:.3)-jgDim)*.05;
+ // im dichten Wald etwas niedrigere Auflösung: spart am meisten Grafikleistung
+ const low=jgLow?deep>.2:deep>.6;if(low!==jgLow){jgLow=low;jgRatio();}
+ if(deep>.5&&!jgSeen){jgSeen=true;toast('Du betrittst den Flüsterwald.');}}
 function worldUpdate(dt){if(!gameStarted)return;const p=hero.root.position;
  W.t=(W.t+dt*(twilight()?2/150:10/420)/24)%1;W.cool-=dt;const light=dayLight(),dark=light<.4;
  const h=clockHour(),dusk=twilight()?Math.sin((h-(h<12?5:17))/2*Math.PI):0;sky.material.uniforms.dusk.value=dusk;
@@ -1325,7 +1585,7 @@ function worldUpdate(dt){if(!gameStarted)return;const p=hero.root.position;
  scene.fog.color.copy(night).lerp(day,light);scene.fog.color.lerp(duskColor,dusk*.5);{const q=hero.root.position,bt=biome(q.x,q.z);for(const [v,hex] of [[bt.s,0x66744a],[bt.h,0xe8a860],[bt.c,0xa596f0]])if(v)scene.fog.color.lerp(new THREE.Color(hex).multiplyScalar(.2+.8*light),v*.85);scene.background.copy(scene.fog.color);const thick=biome(q.x,q.z).s;scene.fog.near=W.weather===2?8:48-34*thick;scene.fog.far=W.weather===2?55:178-83*thick;}win.emissiveIntensity=dark?2:0;
  rain.visible=wet;rain.position.set(p.x,p.y,p.z);rain.material.color.set(W.weather===5&&!snowing?0xc070ff:0xdcecff);rain.material.size=snowing?.18:.09;
  if(wet){for(let i=1;i<N*3;i+=3){drops[i]-=dt*(snowing?2.5:19);if(drops[i]<0)drops[i]+=18;}dropGeo.attributes.position.needsUpdate=true;}
- for(const f of folk){const home=dark?1:0;f.g.visible=!home;f.g.position.x=f.x+Math.sin(elapsed*.3+f.p)*4;f.g.position.y=groundHeight(f.g.position.x,f.z);}
+ villagers(dt);villageLife(dt);errandUpdate();extraUpdate(dt);jungleUpdate();
  for(const t of traps){const on=Math.sin(elapsed*2+t.x+t.z)>.3;t.f.visible=on;if(on&&Math.hypot(p.x-t.x,p.z-t.z)<1.5&&!airborne)hurt(10,'Feuerfalle!');}
  wings.forEach((w,i)=>w.rotation.z=(i?1:-1)*Math.sin(elapsed*3)*.4);
  nightUpdate(dt,dark,p);chunkUpdate(p);storyTick();healTick(dt);shamanTick(dt);outlineUpdate();visionUpdate(dark);if((mapRot&&Math.abs(cameraYaw-mapYaw)>.03)||Math.abs(shortestAngle(mapHeading,hero.root.rotation.y))>.08)drawMap(p);
@@ -1616,7 +1876,7 @@ function loadGame(){svIds();const G=k=>{try{return localStorage.getItem(k);}catc
  if(towers<1)questLine.textContent='Erreiche den Ostturm und schalte die Karte frei.';
  if(K2.stage)questLine.textContent=K2.stage===1?(K2.stones<3?'Lichtsteine: '+K2.stones+' / 3':'Bring die Lichtsteine zu Späherin Mira.'):K2.stage===2?'Besiege den Gnoll-Kriegsherrn weit im Westen.':'Die Fernen Lande: Berichte Mira.';
  S('Magie',()=>LC&&LC.load(d.lc));S('Begleiter',()=>window.TM&&TM.load(d.sm));S('Holz',()=>window.WOOD&&WOOD.load(d.hz));S('Neues',()=>window.NEU&&NEU.load(d.nx));S('Ausrüstung',()=>window.GEAR&&GEAR.load(d.gx));S('Lager',()=>extraLoad(d));updateHud();toast('Spielstand geladen.');if(bad.length){P('vl-defekt',raw);warn('⚠️ Teile nicht geladen: '+bad.join(', '));}else if(note[0]==='⚠')warn(note);}
-function resetSave(){try{localStorage.removeItem('verlorene-lande');}catch(e){}location.reload();}
+function resetSave(){try{localStorage.removeItem('verlorene-lande');localStorage.removeItem('vl-errand');localStorage.removeItem('vl-erfolge');}catch(e){}location.reload();}
 let N0=0;
 document.querySelector('#play').addEventListener('click',()=>{loadGame();setInterval(()=>saveGame(false),25000);});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&gameStarted)saveGame(false);});
@@ -1979,9 +2239,9 @@ openPanel=function(tab){tab=typeof tab==='string'?tab:'inv';panel.style.display=
   `<div class="card"><div class="k">FORTSCHRITT</div>${r('Türme',towers+' / 3')}${r('Schreine',orbs+' / 3')}${r('Magiekristalle',crystalCount+' / 4')}${r('Eroberte Lager',camps_()+' / '+camps.length)}${r('Entdeckte Orte',W.discovered.size)}</div><div class="card"><div class="k">FRAKTIONEN</div>${Object.entries(W.rep).map(e=>r(e[0],e[1])).join('')}</div>`;}
  else if(tab==='inv'){const bowBtnHtml=W.bow?`<button class="act" data-a="toggleBow" style="margin-top:6px;padding:6px 8px;width:100%">${W.bowActive?'Weglegen':'Ausrüsten'}</button>`:'';const bowCard=`<div class="card" style="flex:1;text-align:center${W.bowActive?';border-color:#f1d59c':''}"><div class="k">BOGEN${W.bowActive?' · AKTIV':''}</div><b>${W.bow?W.bow.name:'–'}</b>${W.bow?`<div style="margin-top:6px;font-size:14px;font-weight:900;color:#f4df91">${durPct(W.bow)}</div>${bowBtnHtml}`:''}</div>`;h+='<div class="flex">'+eq('WAFFE',W.weapon,'–')+bowCard+eq('SCHILD',W.shield,'–')+'</div><div class="card"><div class="k">VORRÄTE</div>'+Object.entries(W.inv).map(e=>`<span class="chip">${e[0]}: <b>${e[1]}</b></span>`).join('')+'</div><button class="act" data-a="drink">Trank trinken</button><button class="act" data-a="brew">Brauen · 2 Kraut</button><button class="act" data-a="forge">Schmieden · 4 Erz</button><button class="act" data-a="buy">Kaufen · 15 Gold</button>';}
  else if(tab==='quests'){const act=QUESTS.filter(q=>q.state===1),dn=QUESTS.filter(q=>q.state===2);h+='<div class="card"><div class="k">LAUFENDE AUFGABEN</div>'+(act.map(q=>`<div class="r2"><span><b>${q.t}</b><br><small>${q.d()}</small></span></div>`).join('')||'Keine.')+'</div><div class="card"><div class="k">ABGESCHLOSSEN</div>'+(dn.map(q=>`<div class="r2 ok"><span>✓ ${q.t}</span></div>`).join('')||'Noch keine.')+'</div>';}
- else h+=`<div class="card"><div class="k">ANZEIGE</div><div class="r2"><span>FPS-Anzeige</span><button class="act" data-a="fps" style="margin:0">${showFps?'AN':'AUS'}</button></div><div class="r2"><span>120-FPS-Modus</span><button class="act" data-a="fps120" style="margin:0">${fps120?'AN':'AUS'}</button></div><div class="r2"><span>Grafik</span><button class="act" data-a="quality" style="margin:0">${QL?'NIEDRIG':QN?'NORMAL':'HOCH'} </button></div><div class="r2"><span>Fadenkreuz</span><button class="act" data-a="crosshair" style="margin:0">EINSTELLEN</button></div><div class="r2"><span>Gegner rot / Verbündete gelb umranden</span><button class="act" data-a="outline" style="margin:0">${outlineOn?'AN':'AUS'}</button></div><div class="r2"><span>Karte dreht sich mit</span><button class="act" data-a="maprot" style="margin:0">${mapRot?'AN':'AUS'}</button></div><div class="r2"><span>Kamera automatisch zurück</span><button class="act" data-a="autocam" style="margin:0">${autoCam?'AN':'AUS'}</button></div><small>Niedrig hat keine Schatten, kein Gras und weniger Sichtweite und Auflösung. Beim Wechsel wird das Spiel neu geladen, dein Spielstand bleibt erhalten.</small></div><div class="card"><div class="k">KLANG</div><div class="r2"><span>Musik</span><button class="act" data-a="mus" style="margin:0">${AU.mus?'AN':'AUS'}</button></div><div class="r2"><span>Umgebungsklang (Wetter, Tiere)</span><button class="act" data-a="amb" style="margin:0">${AU.amb?'AN':'AUS'}</button></div><div class="r2"><span>Lautstärke</span><button class="act" data-a="vol" style="margin:0">${Math.round(AU.vol*100)}%</button></div></div><div class="card"><div class="k">SPIELSTAND</div><button class="act" data-a="save">Speichern</button><button class="act" data-a="load">Laden</button><button class="act" data-a="reset">Neues Spiel</button></div><div class="card"><div class="k">STEUERUNG</div><small>Gegen Wände laufen: klettern · SPRUNG halten in der Luft: gleiten · ✦: Angriff (halten zum Zielen mit Bogen) · B: Bogen · M: Menü</small></div>`;
+ else h+=`<div class="card"><div class="k">ANZEIGE</div>${erfHtml()}<div class="r2"><span>Fotomodus</span><button class="act" data-a="photo" style="margin:0">START</button></div><div class="r2"><span>Knopfgröße <b>${window.UI_PCT}%</b>${window.UI_CAP?'<br><small>Maximum für diesen Bildschirm erreicht</small>':''}</span><span><button class="act" data-a="uiminus" style="margin:0;min-width:44px">−</button> <button class="act" data-a="uiplus" style="margin:0;min-width:44px">+</button></span></div><div class="r2"><span>FPS-Anzeige</span><button class="act" data-a="fps" style="margin:0">${showFps?'AN':'AUS'}</button></div><div class="r2"><span>120-FPS-Modus</span><button class="act" data-a="fps120" style="margin:0">${fps120?'AN':'AUS'}</button></div><div class="r2"><span>Grafik</span><button class="act" data-a="quality" style="margin:0">${QL?'NIEDRIG':QN?'NORMAL':'HOCH'} </button></div><div class="r2"><span>Fadenkreuz</span><button class="act" data-a="crosshair" style="margin:0">EINSTELLEN</button></div><div class="r2"><span>Gegner rot / Verbündete gelb umranden</span><button class="act" data-a="outline" style="margin:0">${outlineOn?'AN':'AUS'}</button></div><div class="r2"><span>Karte dreht sich mit</span><button class="act" data-a="maprot" style="margin:0">${mapRot?'AN':'AUS'}</button></div><div class="r2"><span>Kamera automatisch zurück</span><button class="act" data-a="autocam" style="margin:0">${autoCam?'AN':'AUS'}</button></div><small>Niedrig hat keine Schatten, kein Gras und weniger Sichtweite und Auflösung. Beim Wechsel wird das Spiel neu geladen, dein Spielstand bleibt erhalten.</small></div><div class="card"><div class="k">KLANG</div><div class="r2"><span>Musik</span><button class="act" data-a="mus" style="margin:0">${AU.mus?'AN':'AUS'}</button></div><div class="r2"><span>Umgebungsklang (Wetter, Tiere)</span><button class="act" data-a="amb" style="margin:0">${AU.amb?'AN':'AUS'}</button></div><div class="r2"><span>Lautstärke</span><button class="act" data-a="vol" style="margin:0">${Math.round(AU.vol*100)}%</button></div></div><div class="card"><div class="k">SPIELSTAND</div><button class="act" data-a="save">Speichern</button><button class="act" data-a="load">Laden</button><button class="act" data-a="reset">Neues Spiel</button></div><div class="card"><div class="k">STEUERUNG</div><small>Gegen Wände laufen: klettern · SPRUNG halten in der Luft: gleiten · ✦: Angriff (halten zum Zielen mit Bogen) · B: Bogen · M: Menü</small></div>`;
  panel.innerHTML=h;};
-const _oc=panel.onclick;panel.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.a==='fps120'){fps120=!fps120;try{localStorage.setItem('vl-fps120',fps120?'1':'0');}catch(_){}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,fps120?Math.min(pixelCap,1):pixelCap));renderer.setSize(innerWidth,innerHeight);openPanel('opt');return;}if(b&&b.dataset.a==='outline'){outlineOn=!outlineOn;try{localStorage.setItem('vl-outline',outlineOn?'1':'0');}catch(_){}outlineTick=0;outlineUpdate();openPanel('opt');return;}if(b&&b.dataset.a==='maprot'){mapRot=!mapRot;try{localStorage.setItem('vl-maprot',mapRot?'1':'0');}catch(_){}drawMap(hero.root.position);openPanel('opt');return;}if(b&&b.dataset.a==='autocam'){autoCam=!autoCam;try{localStorage.setItem('vl-autocam',autoCam?'1':'0');}catch(_){}openPanel('opt');return;}if(b&&b.dataset.a==='mus'){AU.setMusic(!AU.mus);openPanel('opt');return;}if(b&&b.dataset.a==='amb'){AU.setAmb(!AU.amb);openPanel('opt');return;}if(b&&b.dataset.a==='vol'){AU.nextVol();openPanel('opt');return;}if(b&&b.dataset.a==='toggleBow'){setBowActive(!W.bowActive);openPanel('inv');return;}if(b&&b.dataset.a==='quality'){openGfx();return;}if(b&&b.dataset.a==='fps'){showFps=!showFps;try{localStorage.setItem('vl-fps',showFps?'1':'0');}catch(_){}fpsEl.style.display=showFps?'block':'none';openPanel('opt');return;}
+const _oc=panel.onclick;panel.onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.a==='photo'){panel.style.display='none';photoStart();return;}if(b&&(b.dataset.a==='uiminus'||b.dataset.a==='uiplus')){window.UI_STEP(b.dataset.a==='uiplus'?10:-10);openPanel('opt');return;}if(b&&b.dataset.a==='fps120'){fps120=!fps120;try{localStorage.setItem('vl-fps120',fps120?'1':'0');}catch(_){}renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,fps120?Math.min(pixelCap,1):pixelCap));renderer.setSize(innerWidth,innerHeight);openPanel('opt');return;}if(b&&b.dataset.a==='outline'){outlineOn=!outlineOn;try{localStorage.setItem('vl-outline',outlineOn?'1':'0');}catch(_){}outlineTick=0;outlineUpdate();openPanel('opt');return;}if(b&&b.dataset.a==='maprot'){mapRot=!mapRot;try{localStorage.setItem('vl-maprot',mapRot?'1':'0');}catch(_){}drawMap(hero.root.position);openPanel('opt');return;}if(b&&b.dataset.a==='autocam'){autoCam=!autoCam;try{localStorage.setItem('vl-autocam',autoCam?'1':'0');}catch(_){}openPanel('opt');return;}if(b&&b.dataset.a==='mus'){AU.setMusic(!AU.mus);openPanel('opt');return;}if(b&&b.dataset.a==='amb'){AU.setAmb(!AU.amb);openPanel('opt');return;}if(b&&b.dataset.a==='vol'){AU.nextVol();openPanel('opt');return;}if(b&&b.dataset.a==='toggleBow'){setBowActive(!W.bowActive);openPanel('inv');return;}if(b&&b.dataset.a==='quality'){openGfx();return;}if(b&&b.dataset.a==='fps'){showFps=!showFps;try{localStorage.setItem('vl-fps',showFps?'1':'0');}catch(_){}fpsEl.style.display=showFps?'block':'none';openPanel('opt');return;}
 if(b&&b.dataset.a==='crosshair'){
  const shapeLabels={dot:'Punkt',cross:'Fadenkreuz',ring:'Ring',diamond:'Raute'};
  panel.innerHTML='<div class="tabs"><button class="tab on" data-a="crosshair">Fadenkreuz</button><button class="tab" data-tab="opt">Zurück</button><button class="x" data-a="close">✕</button></div>'+
@@ -2435,7 +2695,7 @@ function makeTorch(parent,pos){const g=new THREE.Group();g.position.set(...pos);
 const heroTorch=makeTorch(hero.elbows[0],[0,-.46,-.08]),torchLight=new THREE.PointLight(0xff9a48,0,30,1.3),caveFill=new THREE.PointLight(0xffc28a,0,22,1),flamePos=new THREE.Vector3();heroTorch.rotation.x=-1.6;
 makeMesh(heroTorch.flame,new THREE.ConeGeometry(.07,.24,6),new THREE.MeshBasicMaterial({color:0xfff0a0,fog:false}),[0,.02,0],[0,0,0],[1.1,1,1.1],false);scene.add(torchLight,caveFill);heroTorch.visible=false;
 let torchOwned=false,torchOn=false,caveWas=false,weatherWas=0;
-const torchBtn=document.createElement('button');torchBtn.textContent='Fackel';torchBtn.className='hudbtn';
+const torchBtn=document.createElement('button');torchBtn.textContent='Fackel';torchBtn.className='hudbtn';torchBtn.id='torchBtn';
 torchBtn.style.cssText='position:fixed;right:calc(87px + env(safe-area-inset-right,0px));top:60px;z-index:3;display:none;padding:12px 16px;border-radius:14px;border:2px solid #e8cf8e;background:#6b4a28;color:#fff;font-weight:800;touch-action:manipulation';
 document.body.appendChild(torchBtn);
 function toggleTorch(){if(!torchOwned)return;torchOn=!torchOn;if(!torchOn)showWeapon();toast(torchOn?'Fackel ausgerüstet':'Fackel weggesteckt');}
@@ -2617,7 +2877,7 @@ function fortUpdate(dt){if(!gameStarted)return;if(!fort)fortInit();const P=hero.
   if(hit)hurt(q.dmg,'Ein Armbrustbolzen trifft dich!');if(hit||q.life<=0||c.y<groundHeight(c.x,c.z)){scene.remove(q.b);q.b.geometry.dispose();bolts.splice(i,1);}}}
 // ===== Drachenflug: Höhe mit ▲ / ▼ (Tasten R / V) =====
 let flyUp=false,flyDown=false;
-const flyBtns=[['▲',105,v=>flyUp=v],['▼',170,v=>flyDown=v]].map(([label,right,set])=>{const b=document.createElement('button');b.className='hudbtn';b.textContent=label;
+const flyBtns=[['▲',105,v=>flyUp=v],['▼',170,v=>flyDown=v]].map(([label,right,set])=>{const b=document.createElement('button');b.className='hudbtn flyBtn';b.textContent=label;
  b.style.cssText='position:fixed;right:calc('+right+'px + env(safe-area-inset-right,0px));top:38%;width:56px;height:52px;z-index:3;display:none;border-radius:14px;border:2px solid #b5daca;background:#2c5a55;color:#fff;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none';
  b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();b.setPointerCapture(e.pointerId);set(true);});
  for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,()=>set(false));
@@ -2626,7 +2886,7 @@ function flyUpdate(dt){const on=W.mount===drake;for(const b of flyBtns)b.style.d
  if(!on){flyUp=flyDown=false;drake.lift=2.3;return;}
  // ▲ über SPRUNG, ▼ über SCHLEICH: passt sich auch der kleineren Höhe im Browser an
  ['#jump','#sneakBtn'].forEach((id,i)=>{const r=document.querySelector(id).getBoundingClientRect(),b=flyBtns[i];if(!r.height)return;
-  b.style.top=(r.top-62)+'px';b.style.right=(innerWidth-r.right+(r.width-56)/2)+'px';});
+  const k=window.UI_K||1;b.style.top=(r.top/k-62)+'px';b.style.right=((innerWidth-r.right)/k+(r.width/k-56)/2)+'px';});
  const dir=(flyUp||keys.r?1:0)-(flyDown||keys.v?1:0);drake.lift=clamp(drake.lift+dir*10*dt,2.3,40);}
 const INNER={x:-110,z:-262,r:9.4,gate:Math.PI*.43};
 const gateOff=(x,z)=>{const a=Math.atan2(z-INNER.z,x-INNER.x)-INNER.gate;return Math.abs(Math.atan2(Math.sin(a),Math.cos(a)));};
@@ -2984,7 +3244,12 @@ function assignLights(){const p=hero.root.position,c=emitters.filter(e=>shown(e.
    b.pos.push(geo.attributes.position.array);b.nor.push(geo.attributes.normal.array);b.uv.push(geo.attributes.uv?geo.attributes.uv.array:new Float32Array(geo.attributes.position.count*2));geo.dispose();});
   scene.remove(g);}
  const cat=a=>{const out=new Float32Array(a.reduce((s,x)=>s+x.length,0));let o=0;for(const x of a){out.set(x,o);o+=x.length;}return out;};
- for(const b of buckets.values()){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(cat(b.pos),3));geo.setAttribute('normal',new THREE.BufferAttribute(cat(b.nor),3));geo.setAttribute('uv',new THREE.BufferAttribute(cat(b.uv),2));const m=new THREE.Mesh(geo,b.mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);}}
+ // Phase 15: jedes Dreieck in sein 60-m-Stück einsortieren, statt kartenweite Riesen-Meshes zu zeichnen
+ for(const b of buckets.values()){const P=cat(b.pos),N=cat(b.nor),U=cat(b.uv),cells=new Map();
+  for(let t=0;t<P.length/9;t++){const k=Math.floor((P[t*9]+P[t*9+3]+P[t*9+6])/180)+','+Math.floor((P[t*9+2]+P[t*9+5]+P[t*9+8])/180);let l=cells.get(k);if(!l)cells.set(k,l=[]);l.push(t);}
+  for(const list of cells.values()){const geo=new THREE.BufferGeometry();
+   for(const [name,src,size] of [['position',P,3],['normal',N,3],['uv',U,2]]){const w=size*3,out=new Float32Array(list.length*w);list.forEach((t,i)=>out.set(src.subarray(t*w,t*w+w),i*w));geo.setAttribute(name,new THREE.BufferAttribute(out,size));}
+   const m=new THREE.Mesh(geo,b.mat);m.castShadow=true;m.receiveShadow=true;scene.add(m);}}}
 scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.castShadow){const g=o.geometry;if(!g.boundingSphere)g.computeBoundingSphere();if(g.boundingSphere.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)<.25)o.castShadow=false;}});
 meadow.receiveShadow=false;treeCanopyInst.geometry=rough(new THREE.IcosahedronGeometry(1.15,2),.23);rockInst.geometry=rough(new THREE.IcosahedronGeometry(1,2),.14);
 let perfN=0;const _ui2=uiUpdate;
@@ -3769,11 +4034,50 @@ function fallDamage(speed,pos){if(!gameStarted||W.mount||speed<=(window.GEAR?.ha
   f.drop=()=>{done.add(boss);light();W.inv[trophy]=(W.inv[trophy]||0)+1;W.inv.Gold+=100;updateHud();saveGame(false);toast(boss+' besiegt! +1 '+trophy+', +100 Gold. Werkbank: '+wp+' ('+effect+').');};
   places.push([boss,x,z,'#'+color.toString(16).padStart(6,'0')]);}
 // --- Endboss: Siegeltor und Schattenkönig ---
- let spot=[45,40];for(let r=0;r<60;r+=4){const x=45+r*Math.cos(r),z=40+r*Math.sin(r);if(!blockedAt(x,z,7)&&groundHeight(x,z)>WL+.5){spot=[x,z];break;}}
+ const spot=[-80,170]; // Phase 10: Siegeltor tief im Wald statt direkt beim Start
  const [ax,az]=spot,altar=at(ax,az),rock=mat(0x45424f,.95),gems=[];
  SEALS.forEach(([boss,,,color],i)=>{const a=i/SEALS.length*6.283,x=Math.cos(a)*7,z=Math.sin(a)*7,y=groundHeight(ax+x,az+z)-altar.position.y;
-  makeMesh(altar,new THREE.BoxGeometry(.9,2.8,.6),rock,[x,y+1.3,z],[0,-a,0]);gems.push({boss,color,m:makeMesh(altar,new THREE.OctahedronGeometry(.42),mat(0x222228,.3,.5),[x,y+3.2,z])});});
- const heart=makeMesh(altar,new THREE.OctahedronGeometry(.9),new THREE.MeshStandardMaterial({color:0x2a1240,emissive:0x5a1a8a}),[0,1.6,0]);
+  const sig=mat(0x2b2833,.3,.4,0x000000,1),p=new THREE.Group();p.position.set(x,y,z);p.rotation.y=-a;altar.add(p);
+   makeMesh(p,new THREE.BoxGeometry(1.35,.35,1.35),rock,[0,.15,0]);
+   makeMesh(p,new THREE.CylinderGeometry(.36,.62,3,4).rotateY(Math.PI/4),rock,[0,1.8,0]);
+   makeMesh(p,new THREE.BoxGeometry(.78,.16,.78),rock,[0,3.36,0]);
+   makeMesh(p,new THREE.ConeGeometry(.42,.5,4).rotateY(Math.PI/4),rock,[0,3.68,0]);
+   for(let k=0;k<3;k++)makeMesh(p,new THREE.OctahedronGeometry(.13),sig,[-(.42-k*.06)-.01,1.1+k*.75,0],[0,0,0],[.35,1.9,1],false);
+   gems.push({boss,color,m:makeMesh(p,new THREE.OctahedronGeometry(.34),sig,[0,4.35,0],[0,0,0],[1,1.4,1])});});
+  const heart=makeMesh(altar,new THREE.OctahedronGeometry(.9),new THREE.MeshStandardMaterial({color:0x2a1240,emissive:0x5a1a8a}),[0,1.6,0]);
+ // dichter Wald um die Lichtung, mit einer Schneise Richtung Start (Instanzen: nur 4 Zeichenaufrufe)
+ {const N=130,parts=[new THREE.InstancedMesh(treeTrunkInst.geometry,treeTrunkInst.material,N)],d=new THREE.Object3D();
+  for(const c of [0x2c4a33,0x3a5e3a,0x4f6b41]){const m=treeCanopyInst.material.clone();m.color.set(c);parts.push(new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.15,0),m,N));}
+  const ux=80/180.7,uz=-162/180.7;let n=0;
+  for(let i=0;i<190&&n<N;i++){const a=i*2.39996,r=13+21*Math.sqrt((i+.5)/190),dx=Math.cos(a)*r,dz=Math.sin(a)*r;
+   if(dx*ux+dz*uz>0&&Math.abs(dx*uz-dz*ux)<4)continue;const x=ax+dx,z=az+dz,y=groundHeight(x,z),k=1+(i%5)*.16;
+   d.position.set(x,y+1.45*k,z);d.rotation.set(0,i,0);d.scale.set(k,k,k);d.updateMatrix();parts[0].setMatrixAt(n,d.matrix);
+   for(let q=0;q<3;q++){const rad=(1.03-q*.13)*k;d.position.set(x,y+(2.25+q*.83)*k,z);d.scale.set(rad,k,rad);d.updateMatrix();parts[q+1].setMatrixAt(n,d.matrix);}n++;}
+  for(const m of parts){m.count=n;m.frustumCulled=false;scene.add(m);}}
+ // Phase 11: Schreinboden, Opferstein, Feuerschalen, Schattentor und Ringe um das Herz
+ const flames=[];let shrineT=0;
+ {const ay=altar.position.y,glow=c=>new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide});
+  const drape=(r0,r1,m,lift,seg=56)=>{const g=new THREE.RingGeometry(r0,r1,seg,6).rotateX(-Math.PI/2),q=g.attributes.position;
+   for(let i=0;i<q.count;i++)q.setY(i,groundHeight(ax+q.getX(i),az+q.getZ(i))-ay+lift);g.computeVertexNormals();makeMesh(altar,g,m,[0,0,0],[0,0,0],[1,1,1],false).receiveShadow=true;};
+  drape(.01,8.4,mat(0x6d6a74,.95),.05);drape(8.4,9,mat(0x35323e,.95),.07);
+  drape(5.6,5.75,glow(0x8a4ad6),.09);drape(2.5,2.62,glow(0x8a4ad6),.09);
+  for(let i=0;i<7;i++){const a=i/7*6.283,r=4.2;makeMesh(altar,new THREE.BoxGeometry(2.9,.03,.12),glow(0x5b2e96),[Math.cos(a)*r/1.6,.1,Math.sin(a)*r/1.6],[0,-a,0],[1,1,1],false);}
+  makeMesh(altar,new THREE.CylinderGeometry(1.25,1.5,.35,8),rock,[0,.22,0]);makeMesh(altar,new THREE.CylinderGeometry(.75,.95,.4,8),mat(0x35323e,.9),[0,.58,0]);
+  heart.position.y=2.3;
+  for(const [tilt,rad,c] of [[1.2,1.35,0xc48bff],[-.7,1.65,0xffd27a]])makeMesh(heart,new THREE.TorusGeometry(rad,.045,6,40),glow(c),[0,0,0],[tilt,0,0],[1,1,1],false);
+  for(const a of [.52,2.62,3.67,5.76]){const x=Math.cos(a)*5,z=Math.sin(a)*5,y=groundHeight(ax+x,az+z)-ay;
+   makeMesh(altar,new THREE.CylinderGeometry(.1,.22,1.1,6),rock,[x,y+.55,z]);makeMesh(altar,new THREE.CylinderGeometry(.42,.2,.28,8),mat(0x3b2f26,.5,.6),[x,y+1.22,z]);
+   const f=new THREE.Group();f.position.set(x,y+1.34,z);altar.add(f);flames.push(f);
+   makeMesh(f,new THREE.ConeGeometry(.3,.85,7),glow(0x9b4dff),[0,.42,0],[0,0,0],[1,1,1],false);makeMesh(f,new THREE.ConeGeometry(.15,.5,7),glow(0xf0d4ff),[0,.27,.08],[0,0,0],[1,1,1],false);}
+  // Tor auf der dem Start abgewandten Seite
+  const gate=new THREE.Group(),gx=-80/180.7*10.6,gz=162/180.7*10.6;gate.position.set(gx,groundHeight(ax+gx,az+gz)-ay,gz);gate.rotation.y=Math.atan2(80,-162);altar.add(gate);
+  for(const side of [-1,1]){makeMesh(gate,new THREE.BoxGeometry(1.2,5,1.2),rock,[side*2.5,2.5,0]);makeMesh(gate,new THREE.BoxGeometry(1.55,.45,1.55),rock,[side*2.5,.22,0]);
+   makeMesh(gate,new THREE.BoxGeometry(3.3,.75,1),rock,[side*1.4,5.75,0],[0,0,-side*.5]);
+   makeMesh(gate,new THREE.ConeGeometry(.25,1.5,5),mat(0x35323e,.9),[side*2.5,5.75,0],[0,0,-side*.25]);}
+  makeMesh(gate,new THREE.OctahedronGeometry(.55),glow(0xc48bff),[0,6.65,0],[0,0,0],[1,1.5,.6],false);
+  makeMesh(gate,new THREE.PlaneGeometry(3.8,5),new THREE.MeshBasicMaterial({color:0x4b168a,transparent:true,opacity:.55,depthWrite:false,side:THREE.DoubleSide}),[0,2.6,0],[0,0,0],[1,1,1],false);}
+ function shrineAnim(dt){shrineT+=dt;flames.forEach((f,i)=>f.scale.set(1,1+Math.sin(shrineT*9+i*2)*.13+Math.sin(shrineT*17+i)*.07,1));
+  gems.forEach((g,i)=>{g.m.position.y=4.35+Math.sin(shrineT*1.6+i)*.12;g.m.rotation.y+=dt*.7;});}
  function light(){for(const g of gems)if(done.has(g.boss)){g.m.material.color.set(g.color);g.m.material.emissive.set(g.color);}}
  places.push(['Siegeltor des Schattenkönigs',ax,az,'#b070ff']);
  ITEMS.Königsklinge={slot:'weapon',dmg:24,reach:7,dur:300};ICON.Königsklinge='👑';
@@ -3786,7 +4090,7 @@ function fallDamage(speed,pos){if(!gameStarted||W.mount||speed<=(window.GEAR?.ha
   if(miss.length)return toast('Siegel '+(SEALS.length-miss.length)+' von '+SEALS.length+'. Es fehlt: '+miss.map(q=>q[0].split(',')[0]).join(', ')+'.');
   king=makeGuard('Der Schattenkönig',ax+3,az+3,0x3a1466,260,22,3);king.g.scale.multiplyScalar(1.5);king.range=40;king.seal=false;phase=1;heart.visible=false;king.drop=crown;toast('Der Schattenkönig erwacht!');});
  keyVerbs.Siegeltor='Berühren';
- function royal(dt){while(gone.length){const f=gone.pop(),i=foes.indexOf(f);if(i>=0)foes.splice(i,1);scene.remove(f.g);}heart.rotation.y+=dt;if(!king)return;
+ function royal(dt){shrineAnim(dt);while(gone.length){const f=gone.pop(),i=foes.indexOf(f);if(i>=0)foes.splice(i,1);scene.remove(f.g);}heart.rotation.y+=dt;if(!king)return;
   if(Math.hypot(hero.root.position.x-ax,hero.root.position.z-az)>28){banish();return toast('Der Schattenkönig zieht sich zurück. Das Siegeltor wartet.');}
   if(phase===1&&king.hp<=king.max*.66){phase=2;for(const side of [-6,6]){const m=makeGuard('Schattendiener',ax+side,az,0x6a3aa0,30,10,3.4);m.g.scale.multiplyScalar(.6);m.range=40;m.drop=()=>{};minions.push(m);}toast('Der König ruft seine Diener!');}
   if(phase===2&&king.hp<=king.max*.33){phase=3;king.speed*=1.5;king.dmg=28;toast('Der König rast vor Zorn!');}}
@@ -3868,5 +4172,16 @@ addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updat
 <script>{const ids=['panel','sv'],open=()=>ids.some(i=>{const e=document.getElementById(i);return e&&getComputedStyle(e).display!=='none'&&getComputedStyle(e).visibility!=='hidden';});
  const sync=()=>document.body.classList.toggle('menu-open',open());
  new MutationObserver(m=>{if(m.some(r=>ids.includes(r.target.id)))sync();}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['style','class']});sync();}</script>
+<style>/* Beta 12 Phase 3: Knopfgröße nach Bildschirm und Einstellung */
+button{zoom:var(--ui-menu,1)}
+#interact,#attack,#jump,#sprint,#sneakBtn,#blockBtn,#stick,button.flyBtn{zoom:var(--ui,1)}
+#map,#clockPill,#setBtn,#torchBtn,#bowBtn{zoom:var(--ui-top,1)}</style>
+<script>{let pct=100;try{const v=+localStorage.getItem('vl-ui');if(v>=80&&v<=160)pct=v;}catch(_){}
+const fit=()=>{const W=innerWidth,H=innerHeight,m=Math.min(W,H),base=m<340?Math.max(.85,m/340):Math.min(1.45,Math.max(1,m/600)),
+ want=base*pct/100,max=Math.max(base*.85,W>H?H/278:W/345),k=Math.min(want,max),top=Math.min(base*1.15,k,Math.max(.85,(H-182*k-8)/124));
+ window.UI_K=k;window.UI_TOP=top;window.UI_PCT=pct;window.UI_CAP=want>max+.001;
+ for(const [n,v] of [['--ui',k],['--ui-top',top],['--ui-menu',Math.min(k,base*1.1)]])document.documentElement.style.setProperty(n,v.toFixed(3));};
+window.UI_STEP=d=>{setTimeout(()=>dispatchEvent(new Event('resize')),0);pct=Math.min(160,Math.max(80,pct+d));try{localStorage.setItem('vl-ui',pct);}catch(_){}fit();};
+fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));}</script>
 </body>
 </html>
